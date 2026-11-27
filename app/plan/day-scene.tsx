@@ -7,6 +7,12 @@ const manaliScenes = [
   { title: "Slow down in Old Manali", images: ["/old-manali.jpg", "/cafe.jpg", "/mountains.jpg"] },
 ];
 
+function originalWikimediaImage(thumbnail: string) {
+  const pathname = new URL(thumbnail).pathname;
+  const match = pathname.match(/^\/wikipedia\/commons\/thumb\/([a-f]\/[a-f0-9]{2}\/[^/]+)\//);
+  return match ? "https://upload.wikimedia.org/wikipedia/commons/" + match[1] : undefined;
+}
+
 export function DayScene({ day, index, sample, cost, photo, additionalPhotos }: {
   day: Plan["days"][number];
   index: number;
@@ -22,7 +28,15 @@ export function DayScene({ day, index, sample, cost, photo, additionalPhotos }: 
     <article className="day-scene" id={"day-" + (index + 1)}>
       {gallery.length > 0 ? (
         <div className="day-mosaic day-landmark" data-photos={gallery.length}>
-          {gallery.map(item => <figure key={item.url}><Image src={item.url} alt={item.name} fill sizes="100vw" unoptimized /></figure>)}
+          {gallery.map(item => <figure key={item.url}><Image src={item.url} alt={item.name} fill sizes="100vw" unoptimized
+            onError={event => {
+              const image = event.currentTarget;
+              const original = originalWikimediaImage(item.url);
+              if (original && !image.dataset.triedOriginal) {
+                image.dataset.triedOriginal = "true";
+                image.src = original;
+              }
+            }} /></figure>)}
         </div>
       ) : images.length > 0 && <div className="mosaic day-mosaic" aria-hidden="true">
         {images.map((src, imageIndex) => <figure key={src}><Image src={src} alt="" fill sizes={imageIndex === 0 ? "70vw" : "35vw"} /></figure>)}
