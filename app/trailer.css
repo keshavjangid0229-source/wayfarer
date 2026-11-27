@@ -1,0 +1,16 @@
+.trailer { background: #101b1a; color: #fffaf1; }
+.trailer-scene { position: relative; isolation: isolate; overflow: clip; display: grid; align-items: end; min-height: 100svh; }
+.trailer-image { position: absolute; z-index: -2; inset: -12% 0; }
+.trailer-image img { object-fit: cover; }
+.trailer-scene::after { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(0deg,#081516f5 0%,#08151673 53%,transparent 76%), linear-gradient(180deg,#081516c9,transparent 29%); }
+.trailer-nav { position: absolute; inset: 0 0 auto; border-bottom: 1px solid #fffaf14d; }
+.trailer-brand { font-size: 1.15rem; font-weight: 750; }
+.trailer-copy { padding-block: 8rem clamp(5.25rem,14vh,10rem); }
+.trailer-copy :is(h1,h2) { font-size: clamp(3.25rem,11vw,10rem); font-weight: 750; line-height: .95; letter-spacing: -.073em; }
+.trailer-copy p { margin-top: 1rem; max-width: 31rem; font-size: clamp(1.05rem,2.2vw,1.35rem); line-height: 1.55; }
+.trailer-button { display: inline-flex; align-items: center; min-height: 46px; padding: .65rem 1.25rem; border-radius: 100px; color: #102b22; background: #f2edde; font-weight: 750; }
+.trailer-button:hover { background: #fff; }
+.trailer-copy .trailer-button { margin-top: 1.25rem; }
+.trailer-scroll { position: absolute; left: max(20px,calc((100% - 1120px) / 2)); bottom: 1.4rem; font-size: .875rem; text-decoration: underline; text-underline-offset: .25em; }
+.trailer-anchor { position: absolute; bottom: 0; }
+@media (max-width: 600px) { .trailer-scene { min-height: 92svh; } }
