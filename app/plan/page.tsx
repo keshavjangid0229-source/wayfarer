@@ -15,6 +15,13 @@ const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
 const supabase = url && key ? createClient(url, key) : null;
 type GeneratedPlan = Plan & { emailTicket?: string };
+const transportIcons: Record<string, string> = {
+  "Car or cab": "M3 17h18v-5l-2-2-2-5H7l-2 5-2 2v5Zm0 0v2m18-2v2M5 10h14M7 14h1m8 0h1",
+  Bus: "M5 17h14V5a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v12Zm0-5h14M5 7h14m-11 7h1m6 0h1M7 17v3m10-3v3",
+  Train: "M6 15V6a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3v9a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2Zm0-5h12m-9 4h1m4 0h1M9 17l-3 4m9-4 3 4",
+  Flight: "m22 2-6 20-4-10-10-4 20-6ZM12 12l10-10",
+};
+
 type SavedTrip = { id: string; title: string; itinerary: Plan };
 
 export default function PlannerPage() {
@@ -117,7 +124,7 @@ function Planner() {
   }, [destination, generate, query]);
 
   useEffect(() => {
-    if (!plan || plan.days.every((_, index) => itineraryPhotos(plan, index).length)) return;
+    if (!plan || plan.days.every((_, index) => itineraryPhotos(plan, index).some(photo => !photo.name.endsWith("· illustrative mountain view")))) return;
     const controller = new AbortController();
     const signal = AbortSignal.any([controller.signal, AbortSignal.timeout(4000)]);
     void photoForDestination(plan.input.to, signal).then(photo => {
@@ -228,7 +235,7 @@ function Planner() {
     <div className="planner-dashboard">
       <header className="planner-top">
         <nav className="wrap" aria-label="Main navigation">
-          <Link href="/" className="brand"><Image src="/musafiri/logo.jpeg" width={36} height={36} alt="" /> Musafiri Travels</Link>
+          <Link href="/" className="brand"><Image src="/musafiri/logo.jpeg" width={36} height={36} alt="" /> <span>Musafiri <b>Travels</b></span></Link>
           <button className="quiet" onClick={openSaved}>My trips</button>
         </nav>
       </header>
@@ -278,7 +285,17 @@ function Planner() {
               {plan.suggested && <p className="demo">Suggested itinerary from local places. AI planning was unavailable.</p>}
               {plan.demo && <p className="demo">Sample itinerary · Delhi to Manali</p>}
               <h3>Getting there</h3>
-              <div className="tiles">{plan.transport.map(option => <article className="card tile" key={option.mode}><strong>{option.mode}</strong><p>{option.details}</p></article>)}</div>
+              <div className="tiles itinerary-transport">
+                {plan.transport.map(option => (
+                  <article className="card tile" key={option.mode}>
+                    <div className="itinerary-transport-heading">
+                      <span className="itinerary-mode-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.55" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={transportIcons[option.mode] ?? transportIcons.Bus} /></svg></span>
+                      <strong>{option.mode}</strong>
+                    </div>
+                    <p>{option.details}</p>
+                  </article>
+                ))}
+              </div>
               <h3>Day-by-day itinerary</h3>
               <nav className="day-links" aria-label="Itinerary days">
                 {plan.days.map((_, index) => <a key={index} href={"#day-" + (index + 1)}>Day {index + 1}</a>)}

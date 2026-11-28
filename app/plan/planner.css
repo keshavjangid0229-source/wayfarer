@@ -180,3 +180,23 @@
   .planner-dashboard .day-links a { transition: transform 180ms ease, background-color 180ms ease; }
   .planner-dashboard .day-links a:hover { transform: translateY(-2px); }
 }
+
+.planner-dashboard .planner-top nav,
+.planner-dashboard .planner-result-head {
+  background: linear-gradient(110deg, #dcecff26, #dcecff0a), #16352f45;
+  border: 1px solid #e9f6eb45;
+  border-radius: 24px;
+  box-shadow: inset 0 1px #ffffff26, 0 12px 30px #071e1933;
+  backdrop-filter: blur(18px) saturate(140%);
+}
+.planner-dashboard .brand b { color: #98f36c; }
+.planner-dashboard .planner-result-head .primary { background: #98f36c; color: #112b20; }
+.planner-dashboard .planner-result-head .primary:hover { background: #b9ff96; color: #112b20; }
+.planner-dashboard .itinerary-transport .tile {
+  padding: clamp(14px, 2.4vw, 26px);
+  background: linear-gradient(150deg, #d0f4d821, #d0f4d806), #0c2c24b0;
+  box-shadow: inset 0 1px #ffffff18, 0 10px 26px #06191336;
+}
+.itinerary-transport-heading { display: flex; align-items: center; gap: 12px; }
+.itinerary-mode-icon { display: grid; place-items: center; flex: 0 0 42px; height: 42px; border: 1px solid #cbf9b952; border-radius: 13px; color: #c1f5a5; background: #a9f78916; }
+.planner-dashboard .itinerary-transport .tile p { line-height: 1.55; margin: 12px 0 0; }

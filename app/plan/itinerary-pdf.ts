@@ -146,7 +146,7 @@ export async function downloadItinerary(plan: Plan, destinationPhoto?: LandmarkP
     banner("MUSAFIRI TRAVELS  /  " + plan.input.to, "DAY-" + String(index + 1).padStart(2, "0"), photos[index]);
     y = 119;
     const highlight = photos[index]?.photo.name;
-    if (highlight && !highlight.endsWith("· destination view")) {
+    if (highlight && !highlight.endsWith("· destination view") && !highlight.endsWith("· illustrative mountain view")) {
       pdf.setFont("helvetica", "bold").setFontSize(16).setTextColor(navy);
       const lines: string[] = pdf.splitTextToSize(highlight.normalize("NFKC"), 146);
       pdf.text(lines, left, y);
