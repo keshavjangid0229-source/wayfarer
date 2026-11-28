@@ -1,0 +1,102 @@
+.planner-dashboard {
+  --planner-ink: #192d29;
+  --planner-muted: #526963;
+  --planner-border: #dce6e1;
+  --planner-accent: #164f43;
+  background: #f2f6f3;
+  color: var(--planner-ink);
+  min-height: 100svh;
+}
+.planner-top { background: #f2f6f3; }
+.planner-top nav { height: 72px; }
+.planner-top .brand { display: inline-flex; align-items: center; gap: .35rem; }
+.planner-dashboard .quiet {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-color: var(--planner-border);
+  border-radius: 999px;
+  padding-inline: 1rem;
+  color: var(--planner-accent);
+}
+.planner-dashboard .quiet:hover { background: #edf5ef; }
+.planner-cover {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  min-height: clamp(320px, 32vw, 430px);
+  overflow: hidden;
+  border-radius: clamp(18px, 3vw, 32px);
+  background: #142c28;
+  color: #fffdf4;
+}
+.planner-cover img { object-fit: cover; object-position: center 53%; z-index: -2; }
+.planner-cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, #092521f5 3%, #0d2927c9 42%, #142b2a24 84%);
+}
+.planner-cover-copy { padding: 30px clamp(22px, 6vw, 78px) clamp(70px, 8vw, 105px); }
+.planner-cover h1 {
+  font-size: clamp(3.05rem, 8vw, 6.5rem);
+  font-weight: 760;
+  letter-spacing: -.072em;
+  line-height: .95;
+}
+.planner-cover-copy p { max-width: 27rem; margin-top: 1rem; color: #edf6ef; font-size: clamp(1rem, 2vw, 1.2rem); }
+.planner-workspace { position: relative; padding: 0 clamp(0px, 3vw, 44px) 64px; margin-top: -66px; }
+.planner-dashboard .planner {
+  position: relative;
+  padding: clamp(18px, 4vw, 34px);
+  border: 1px solid var(--planner-border);
+  border-radius: 22px;
+  box-shadow: 0 24px 56px #213d2c16;
+}
+.planner-dashboard fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+.planner-dashboard legend { width: 100%; margin-bottom: 10px; font-size: 1.1rem; font-weight: 760; letter-spacing: -.02em; }
+.planner-dashboard .planner-preferences { margin-top: 22px; }
+.planner-route-fields,.planner-detail-fields { display: grid; gap: 12px; }
+.planner-route-fields { grid-template-columns: 1fr 1fr; }
+.planner-detail-fields { grid-template-columns: 1.3fr .7fr .75fr 1fr .7fr; }
+.planner-dashboard label { color: var(--planner-ink); }
+.planner-dashboard input,.planner-dashboard select {
+  height: 49px;
+  padding-inline: 12px;
+  border-color: var(--planner-border);
+  border-radius: 10px;
+  background-color: #f7faf8;
+}
+.planner-dashboard .planner-submit {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 14px;
+  margin-top: 24px;
+}
+.planner-submit .status { flex: 1; margin: 0; }
+.planner-submit .status[role="alert"] { color: #9a3025; }
+.planner-dashboard .primary { min-height: 50px; border-radius: 999px; padding-inline: 1.55rem; background: var(--planner-accent); }
+.planner-dashboard .primary:hover { background: #103e34; }
+.planner-dashboard .results { margin-top: 42px; }
+.planner-result-head { align-items: center; flex-wrap: wrap; padding-bottom: 18px; border-bottom: 1px solid var(--planner-border); }
+.planner-result-head h2 { font-size: clamp(1.9rem, 5vw, 3.6rem); font-weight: 750; letter-spacing: -.06em; overflow-wrap: anywhere; }
+.planner-dashboard .results h3 { margin-top: 30px; font-size: 1.25rem; letter-spacing: -.018em; }
+.planner-dashboard .tile { border: 1px solid var(--planner-border); padding: 18px 20px; }
+.planner-dashboard .destination-results { z-index: 5; }
+.planner-dashboard .signin { padding: 14px; border: 1px solid var(--planner-border); border-radius: 12px; background: #fff; }
+@media (max-width: 700px) {
+  .planner-cover { min-height: 320px; }
+  .planner-workspace { margin-top: -47px; }
+  .planner-detail-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .planner-detail-fields label:first-child { grid-column: 1 / -1; }
+  .planner-dashboard .planner-submit { flex-direction: column; align-items: stretch; }
+  .planner-dashboard .planner-submit button { width: 100%; }
+}
+@media (max-width: 420px) {
+  .planner-route-fields { grid-template-columns: 1fr; }
+  .planner-cover-copy { padding-bottom: 76px; }
+  .planner-top nav { height: 60px; }
+}

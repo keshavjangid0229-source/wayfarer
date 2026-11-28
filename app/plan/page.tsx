@@ -1,6 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
+import "./planner.css";
 import { DayScene } from "./day-scene";
 import { DestinationSearch } from "./destination-search";
 import { createClient, type Session } from "@supabase/supabase-js";
@@ -153,30 +155,45 @@ export default function Planner() {
     new Intl.NumberFormat("en", { style: "currency", currency, maximumFractionDigits: 0 }).format(amount);
 
   return (
-    <>
-      <header className="planner-nav"><nav className="wrap"><Link href="/" className="brand"><span>✦</span> Wayfarer</Link><button className="quiet" onClick={openSaved}>My trips</button></nav></header>
+    <div className="planner-dashboard">
+      <header className="planner-top">
+        <nav className="wrap" aria-label="Main navigation">
+          <Link href="/" className="brand"><span aria-hidden="true">✦</span> Wayfarer</Link>
+          <button className="quiet" onClick={openSaved}>My trips</button>
+        </nav>
+      </header>
       <main>
-        <section className="planner-intro">
-          <div className="wrap">
-            <p className="eyebrow">WAYFARER</p>
-            <h1>Plan your trip<span>.</span></h1>
-            <p>Enter your destination and press Enter to see your itinerary.</p>
+        <section className="wrap planner-cover" aria-labelledby="planner-title">
+          <Image src="/trailer-days.jpg" alt="" fill priority sizes="(max-width: 760px) 100vw, 1120px" />
+          <div className="planner-cover-copy">
+            <h1 id="planner-title">Plan your trip.</h1>
+            <p>Find the best way to get there and see what each day could look like.</p>
           </div>
         </section>
-        <div className="wrap content">
+        <div className="wrap planner-workspace">
           <form className="planner card" onSubmit={generate} aria-label="Trip details">
-            <div className="fields">
-              <label>From<input name="from" defaultValue="Delhi" required maxLength={80} /></label>
-              <DestinationSearch />
-              <label>Start date <span>(optional)</span><input name="start" type="date" /></label>
-              <label>Days<input name="days" type="number" min="1" max="10" defaultValue="3" required /></label>
-              <label>Travellers<input name="travelers" type="number" min="1" max="20" defaultValue="2" required /></label>
-              <label>Total budget<input name="budget" type="number" min="1" max="10000000" defaultValue="20000" required /></label>
-              <label>Currency<select name="currency"><option>INR</option><option>USD</option><option>EUR</option><option>GBP</option></select></label>
+            <fieldset className="planner-route">
+              <legend>Route</legend>
+              <div className="planner-route-fields">
+                <label>From<input name="from" defaultValue="Delhi" required maxLength={80} /></label>
+                <DestinationSearch />
+              </div>
+            </fieldset>
+            <fieldset className="planner-preferences">
+              <legend>Trip details</legend>
+              <div className="planner-detail-fields">
+                <label>Start date <span>(optional)</span><input name="start" type="date" /></label>
+                <label>Days<input name="days" type="number" min="1" max="10" defaultValue="3" required /></label>
+                <label>Travellers<input name="travelers" type="number" min="1" max="20" defaultValue="2" required /></label>
+                <label>Total budget<input name="budget" type="number" min="1" max="10000000" defaultValue="20000" required /></label>
+                <label>Currency<select name="currency"><option>INR</option><option>USD</option><option>EUR</option><option>GBP</option></select></label>
+              </div>
+            </fieldset>
+            <div className="planner-submit">
+              {busy && <p className="status" role="status">Finding places and building your day-by-day itinerary…</p>}
+              {tripError && <p className="status" role="alert">{tripError}</p>}
               <button className="primary" disabled={busy}>{busy ? "Planning…" : "Generate itinerary"}</button>
             </div>
-            {busy && <p className="status" role="status">Finding places and building your day-by-day itinerary…</p>}
-            {tripError && <p className="status" role="alert">{tripError}</p>}
           </form>
 
           {showSaved ? (
@@ -188,7 +205,7 @@ export default function Planner() {
             </section>
           ) : plan && (
             <section className="results" id="trip-result" tabIndex={-1} aria-label="Trip itinerary">
-              <div className="title">
+              <div className="title planner-result-head">
                 <div><h2>{plan.input.from} to {plan.input.to}</h2><p>{plan.input.days} days · {plan.input.travelers} traveller(s) · {money(plan.input.budget, plan.input.currency)} group budget</p></div>
                 <div className="itinerary-actions">
                   <button className="quiet" onClick={saveTrip}>Save trip</button>
@@ -221,6 +238,6 @@ export default function Planner() {
           {notice && <p className="status" role="status">{notice}</p>}
         </div>
       </main>
-    </>
+    </div>
   );
 }
