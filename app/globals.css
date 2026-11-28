@@ -188,3 +188,15 @@ dd { margin: 2px 0 0; }
 .day-photo-credit + .day-photo-credit { margin-inline-start: 1rem; }
 
 .itinerary-actions { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: flex-end; }
+
+/* Shared hover motion for buttons and button-style links. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  :is(.explore-home, .planner-dashboard) :is(button:enabled, a.explore-primary, a.explore-secondary, a.quiet, .explore-notifications summary) {
+    transition: translate 180ms ease, filter 180ms ease, background-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+  }
+  :is(.explore-home, .planner-dashboard) :is(button:enabled, a.explore-primary, a.explore-secondary, a.quiet, .explore-notifications summary):hover {
+    translate: 0 -2px;
+    filter: brightness(1.08);
+  }
+  .explore-home .explore-hero .explore-primary:hover { translate: none; }
+}
