@@ -1,4 +1,4 @@
-import { photoForLandmark } from "@/lib/landmark-photo";
+import { comparable, knownPhotosForDay, photoForLandmark } from "@/lib/landmark-photo";
 import { authenticate } from "@/lib/server-auth";
 import { readJson } from "@/lib/request-body";
 import { z } from "zod";
@@ -146,12 +146,14 @@ export async function POST(request: Request) {
     }
     const byLandmark = new Map<string, ReturnType<typeof photoForLandmark>>();
     const dayGalleries = await Promise.all(generated.days.map(async day => {
-      const activities = [day.morning, day.afternoon, day.evening].join(" ").toLowerCase();
-      const matching = places.filter(place => activities.includes(place.name.toLowerCase()));
+      const activities = [day.morning, day.afternoon, day.evening].join(" ");
+      const normalized = " " + comparable(activities) + " ";
+      const position = (name: string) => normalized.indexOf(" " + comparable(name.replace(/^The /i, "").split(",")[0]) + " ");
+      const matching = places.filter(place => position(place.name) >= 0);
       const candidates = matching.sort((a, b) =>
         Number(b.id === day.featuredPlaceId) - Number(a.id === day.featuredPlaceId) ||
         Number(b.kind === "Attraction") - Number(a.kind === "Attraction") ||
-        activities.indexOf(a.name.toLowerCase()) - activities.indexOf(b.name.toLowerCase())
+        position(a.name) - position(b.name)
       ).slice(0, 4);
       const photos = await Promise.all(candidates.map(place => {
         let photo = byLandmark.get(place.id);
@@ -161,7 +163,7 @@ export async function POST(request: Request) {
         }
         return photo;
       }));
-      return [...new Map(photos.flatMap(photo => photo ? [[photo.url, photo] as const] : [])).values()].slice(0, 3);
+      return [...new Map([...photos, ...knownPhotosForDay(activities, input.to)].flatMap(photo => photo ? [[photo.url, photo] as const] : [])).values()].slice(0, 3);
     }));
     const dayPhotos = dayGalleries.map(photos => photos[0] ?? null);
     return Response.json({ ...generated, input, places, transport, dayPhotos, dayGalleries, suggested, budgetSummary: budgetSummary(input, generated.days), demo: false } satisfies Plan);

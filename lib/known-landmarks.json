@@ -1,0 +1,68 @@
+[
+  {
+    "city": "jaipur",
+    "name": "Hawa Mahal",
+    "url": "/landmarks/hawa-mahal.jpg",
+    "creditUrl": "https://commons.wikimedia.org/wiki/File:East_facade_Hawa_Mahal_Jaipur_from_ground_level_(July_2022)_-_img_01.jpg"
+  },
+  {
+    "city": "jaipur",
+    "name": "The City Palace",
+    "url": "/landmarks/the-city-palace.jpg",
+    "creditUrl": "https://commons.wikimedia.org/wiki/File:Chandra_Mahal%2C_City_Palace%2C_Jaipur%2C_20191218_0951_9043.jpg"
+  },
+  {
+    "city": "jaipur",
+    "name": "Jantar Mantar",
+    "url": "/landmarks/jantar-mantar.jpg",
+    "creditUrl": "https://commons.wikimedia.org/wiki/File:Jantar_Mantar_at_Jaipur.jpg"
+  },
+  {
+    "city": "jaipur",
+    "name": "Amber Palace",
+    "url": "/landmarks/amber-palace.jpg",
+    "creditUrl": "https://commons.wikimedia.org/wiki/File:20191219_Fort_Amber%2C_Amer%2C_Jaipur_0955_9481.jpg"
+  },
+  {
+    "city": "jaipur",
+    "name": "Jal Mahal",
+    "url": "/landmarks/jal-mahal.jpg",
+    "creditUrl": "https://commons.wikimedia.org/wiki/File:Jaipur_03-2016_39_Jal_Mahal_-_Water_Palace.jpg"
+  },
+  {
+    "city": "jaipur",
+    "name": "Nahargarh Fort",
+    "url": "/landmarks/nahargarh-fort.jpg",
+    "creditUrl": "https://commons.wikimedia.org/wiki/File:Nahargarh_13.jpg"
+  },
+  {
+    "city": "jaipur",
+    "name": "Jaigarh Fort",
+    "url": "/landmarks/jaigarh-fort.jpg",
+    "creditUrl": "https://commons.wikimedia.org/wiki/File:Rajasthan-Jaipur-Jaigarh-Fort-compound-Apr-2004-00.JPG"
+  },
+  {
+    "city": "darjeeling",
+    "name": "Peace Pagoda, Darjeeling",
+    "url": "/landmarks/peace-pagoda-darjeeling.jpg",
+    "creditUrl": "https://commons.wikimedia.org/wiki/File:Peace_Pagoda%2C_Darjeeling_-_Dec_2006-2.jpg"
+  },
+  {
+    "city": "darjeeling",
+    "name": "Yiga Choeling Monastery",
+    "url": "/landmarks/yiga-choeling-monastery.jpg",
+    "creditUrl": "https://commons.wikimedia.org/wiki/File:Yiga_Choeling_Monastery%2C_Ghum_02.jpg"
+  },
+  {
+    "city": "darjeeling",
+    "name": "Tiger Hill",
+    "url": "/landmarks/tiger-hill.jpg",
+    "creditUrl": "https://commons.wikimedia.org/wiki/File:Tiger_Hill_Darjeeling_West_Bengal_India_(3).JPG"
+  },
+  {
+    "city": "darjeeling",
+    "name": "Batasia Loop",
+    "url": "/landmarks/batasia-loop.jpg",
+    "creditUrl": "https://commons.wikimedia.org/wiki/File:Batasia_Loop_War_Memorial_with_Kanchanjunga.jpg"
+  }
+]

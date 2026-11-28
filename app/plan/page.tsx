@@ -188,7 +188,7 @@ export default function Planner() {
                 {plan.days.map((_, index) => <a key={index} href={"#day-" + (index + 1)}>Day {index + 1}</a>)}
               </nav>
               <div className="day-scenes">{plan.days.map((day, index) => (
-                <DayScene key={index} day={day} index={index} sample={plan.demo} photo={plan.dayPhotos?.[index]} additionalPhotos={plan.dayGalleries?.[index]}
+                <DayScene key={index} day={day} index={index} sample={plan.demo} destination={plan.input.to} photo={plan.dayPhotos?.[index]} additionalPhotos={plan.dayGalleries?.[index]}
                   cost={day.estimatedCost === null ? undefined : money(day.estimatedCost, plan.input.currency)} />
               ))}</div>
               <h3>Places and restaurants</h3>

@@ -1,8 +1,12 @@
 import { z } from "zod";
+import knownLandmarks from "./known-landmarks.json";
 
 export const landmarkPhoto = z.object({
   name: z.string().min(1).max(300),
-  url: z.url({ protocol: /^https$/, hostname: /^(?:upload|thumb)\.wikimedia\.org$/ }).max(1200),
+  url: z.union([
+    z.string().regex(/^\/landmarks\/[a-z0-9-]+\.jpg$/),
+    z.url({ protocol: /^https$/, hostname: /^(?:upload|thumb)\.wikimedia\.org$/ }).max(1200),
+  ]),
   creditUrl: z.url({ protocol: /^https$/, hostname: /^commons\.wikimedia\.org$/ }).max(1200),
 });
 
@@ -36,12 +40,23 @@ function toPhoto(page: WikiPage | undefined, name: string) {
   return photo.success ? photo.data : undefined;
 }
 
-function comparable(name: string) {
+export function comparable(name: string) {
   return name.normalize("NFKD").replace(/\p{Mark}/gu, "").toLowerCase()
     .replace(/[^\p{Letter}\p{Number}]+/gu, " ").trim();
 }
 
+export function knownPhotosForDay(activities: string, destination: string) {
+  const city = comparable(destination.split(",")[0]);
+  const text = " " + comparable(activities) + " ";
+  return knownLandmarks.filter(photo => photo.city === city && (
+    text.includes(" " + comparable(photo.name.replace(/^The /i, "").split(",")[0]) + " ") ||
+    (photo.name === "Amber Palace" && / (?:amber fort|amer fort) /.test(text))
+  ));
+}
+
 export async function photoForLandmark(name: string, destination: string): Promise<LandmarkPhoto | undefined> {
+  const local = knownPhotosForDay(name, destination)[0];
+  if (local) return { name, url: local.url, creditUrl: local.creditUrl };
   const plainName = name.replace(/^The /i, "").replace(/\s*\([^()]*\)\s*$/, "").trim();
   const city = destination.split(",")[0].trim();
   const titles = [...new Set([plainName + ", " + city, name, plainName])].filter(title => !title.includes("|"));
