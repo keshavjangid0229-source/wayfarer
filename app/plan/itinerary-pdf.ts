@@ -149,26 +149,26 @@ export async function downloadItinerary(plan: Plan, destinationPhoto?: LandmarkP
   plan.days.forEach((day, index) => {
     pdf.addPage();
     banner("MUSAFIRI TRAVELS  /  " + plan.input.to, "DAY-" + String(index + 1).padStart(2, "0"), photos[index]);
-    y = 130;
+    y = 125;
     const highlight = photos[index]?.photo.name;
     if (highlight && !highlight.endsWith("· destination view") && !highlight.endsWith("· illustrative mountain view")) {
-      pdf.setFont("helvetica", "bold").setFontSize(16).setTextColor(navy);
+      pdf.setFont("helvetica", "bold").setFontSize(19).setTextColor("#171717");
       const lines: string[] = pdf.splitTextToSize(highlight.normalize("NFKC"), 146);
-      pdf.text(lines, left, y);
+      pdf.text(lines, left, y, { horizontalScale: 1, charSpace: 0 });
       y += lines.length * 7 + 4;
     }
     for (const activity of [day.morning, day.afternoon, day.evening]) {
-      pdf.setFont("helvetica", "normal").setFontSize(11).setTextColor("#222222");
-      const lines: string[] = pdf.splitTextToSize(activity.normalize("NFKC"), 123);
-      if (y + lines.length * 5 > 218) {
+      pdf.setFont("helvetica", "normal").setFontSize(13).setTextColor("#222222");
+      const lines: string[] = pdf.splitTextToSize(activity.normalize("NFKC"), 119);
+      if (y + lines.length * 6 > 216) {
         pdf.addPage();
         banner("MUSAFIRI TRAVELS", "Continued");
         y = 96;
-        pdf.setFont("helvetica", "normal").setFontSize(11).setTextColor("#222222");
+        pdf.setFont("helvetica", "normal").setFontSize(13).setTextColor("#222222");
       }
       pdf.setFillColor("#222222").circle(42, y - 1.2, .7, "F");
-      pdf.text(lines, 47, y, { lineHeightFactor: 1.28 });
-      y += lines.length * 5 + 5;
+      pdf.text(lines, 47, y, { lineHeightFactor: 1.28, horizontalScale: 1, charSpace: 0 });
+      y += lines.length * 6 + 5;
     }
     if (day.estimatedCost !== null) write("Estimated local cost", plan.input.currency + " " + day.estimatedCost);
   });
@@ -177,7 +177,7 @@ export async function downloadItinerary(plan: Plan, destinationPhoto?: LandmarkP
   if (cover) pdf.addImage(cover.image, "JPEG", 0, 0, width, 262.5);
   pdf.setFillColor("#ffffff").rect(21, 21, 168, 222, "F");
   drawLogo(164, 24);
-  pdf.setFont("helvetica", "bold").setFontSize(16).setTextColor(navy);
+  pdf.setFont("helvetica", "bold").setFontSize(19).setTextColor("#171717");
   pdf.text("THINGS TO CARRY", 30, 39);
   const essentials = ["Backpack", "Raincoat", "Trekking shoes", "Sunscreen and lip balm", "Photo ID", "Personal medicines", "Power bank", "Warm jacket", "Reusable water bottle"];
   const illustrations = await Promise.all(essentials.map((_, index) => pdfPhoto("/musafiri/carry-" + index + ".png", 145, 145)));
