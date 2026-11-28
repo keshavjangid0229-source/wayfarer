@@ -312,3 +312,76 @@
   .explore-guide a.explore-guide-card { transition: none; }
   .explore-guide a.explore-guide-card:hover { transform: none; }
 }
+
+.explore-packages .explore-guide-grid { max-width: none; gap: clamp(10px, 2vw, 24px); }
+.explore-packages .explore-guide-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: clamp(145px, 16vw, 235px);
+  justify-content: end;
+  padding-right: 52px;
+  background: #102a22;
+  backdrop-filter: none;
+}
+.explore-package-photo { z-index: -2; object-fit: cover; object-position: center 63%; transition: transform 280ms ease; }
+.explore-packages .explore-guide-card::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 10%, #061c16ee 100%);
+}
+.explore-packages .explore-guide-card:hover .explore-package-photo { transform: scale(1.045); }
+.explore-packages .explore-guide-card strong { font-size: clamp(1.1rem, 2vw, 1.85rem); }
+.explore-package-arrow {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--explore-edge);
+  border-radius: 50%;
+  background: #061c1680;
+}
+.explore-packages .explore-guide-card:hover .explore-package-arrow { background: var(--explore-lime); color: #061c16; }
+.explore-how-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); align-items: center; gap: clamp(18px, 5vw, 80px); }
+.explore-how .explore-guide-grid {
+  grid-template-columns: 1fr;
+  gap: 0;
+  margin: 0;
+  padding: 4px clamp(12px, 2vw, 24px);
+  border: 1px solid var(--explore-edge);
+  border-radius: 18px;
+  background: #071e18a8;
+  backdrop-filter: blur(10px);
+}
+.explore-how .explore-guide-card {
+  display: grid;
+  grid-template-columns: 32px 1fr;
+  column-gap: 12px;
+  border: 0;
+  border-radius: 0;
+  padding: 13px 0;
+  background: transparent;
+  backdrop-filter: none;
+}
+.explore-how .explore-guide-card + .explore-guide-card { border-top: 1px solid var(--explore-edge); }
+.explore-how .explore-guide-accent {
+  grid-row: span 2;
+  display: grid;
+  place-items: center;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid #98f36c66;
+}
+@media (max-width: 520px) {
+  .explore-how-layout { grid-template-columns: 1fr; }
+  .explore-packages .explore-guide-grid { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .explore-package-photo { transition: none; }
+  .explore-packages .explore-guide-card:hover .explore-package-photo { transform: none; }
+}

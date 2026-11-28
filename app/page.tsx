@@ -62,26 +62,29 @@ export default function Home() {
           <p>Pick a starting itinerary and make it your own.</p>
           <div className="explore-guide-grid">
             <Link className="explore-guide-card" href="/plan?days=2&style=Weekend">
+              <Image className="explore-package-photo" src="/musafiri/02-720.webp" alt="" fill sizes="(max-width: 520px) 90vw, 42vw" />
               <span className="explore-guide-accent">2 days</span>
               <strong>Weekend escape</strong>
-              <span>Plan a short getaway <span aria-hidden="true">↗</span></span>
+              <span className="explore-package-arrow" aria-hidden="true">↗</span>
             </Link>
             <Link className="explore-guide-card" href="/plan?days=5&style=Adventure">
+              <Image className="explore-package-photo" src="/musafiri/05-720.webp" alt="" fill sizes="(max-width: 520px) 90vw, 42vw" />
               <span className="explore-guide-accent">5 days</span>
               <strong>Adventure break</strong>
-              <span>Plan a longer trip <span aria-hidden="true">↗</span></span>
+              <span className="explore-package-arrow" aria-hidden="true">↗</span>
             </Link>
           </div>
         </section>
         <section className="explore-guide explore-how" id="how-it-works" aria-labelledby="how-title">
           <Image className="explore-guide-photo" src="/musafiri/04-2200.webp" alt="" fill sizes="(max-width: 760px) 100vw, 88vw" />
-          <h2 id="how-title">How It Works</h2>
+          <div className="explore-how-layout">
+            <div className="explore-how-intro"><h2 id="how-title">How It Works</h2><Link className="explore-primary" href="/plan">Plan a Trip <span aria-hidden="true">→</span></Link></div>
           <ol className="explore-guide-grid">
             <li className="explore-guide-card"><span className="explore-guide-accent">01</span><strong>Choose a destination</strong><span>Enter where you want to go.</span></li>
             <li className="explore-guide-card"><span className="explore-guide-accent">02</span><strong>Set your trip details</strong><span>Add dates, budget and travellers.</span></li>
             <li className="explore-guide-card"><span className="explore-guide-accent">03</span><strong>Build your itinerary</strong><span>Get a day-by-day plan and ways to get there.</span></li>
           </ol>
-          <Link className="explore-primary" href="/plan">Plan a Trip <span aria-hidden="true">→</span></Link>
+          </div>
         </section>
       </div>
     </main>
