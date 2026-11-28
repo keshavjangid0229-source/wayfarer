@@ -6,7 +6,8 @@ import "./planner.css";
 import { DayScene } from "./day-scene";
 import { DestinationSearch } from "./destination-search";
 import { createClient, type Session } from "@supabase/supabase-js";
-import { useEffect, useState, type FormEvent } from "react";
+import { Suspense, useEffect, useState, type FormEvent } from "react";
+import { useSearchParams } from "next/navigation";
 import type { Plan } from "@/lib/trip";
 
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -15,11 +16,20 @@ const supabase = url && key ? createClient(url, key) : null;
 type GeneratedPlan = Plan & { emailTicket?: string };
 type SavedTrip = { id: string; title: string; itinerary: Plan };
 
-export default function Planner() {
+export default function PlannerPage() {
+  return <Suspense fallback={null}><Planner /></Suspense>;
+}
+
+function Planner() {
+  const search = useSearchParams();
+  const destination = search.get("to")?.trim().slice(0, 80) ?? "";
+  const date = search.get("start") ?? "";
+  const days = Number(search.get("days"));
+  const budget = Number(search.get("budget"));
   const [session, setSession] = useState<Session | null>(null);
   const [plan, setPlan] = useState<GeneratedPlan | null>(null);
   const [saved, setSaved] = useState<SavedTrip[]>([]);
-  const [showSaved, setShowSaved] = useState(false);
+  const [showSaved, setShowSaved] = useState(search.get("saved") === "1");
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState("");
   const [tripError, setTripError] = useState("");
@@ -176,16 +186,16 @@ export default function Planner() {
               <legend>Route</legend>
               <div className="planner-route-fields">
                 <label>From<input name="from" defaultValue="Delhi" required maxLength={80} /></label>
-                <DestinationSearch />
+                <DestinationSearch key={destination} initialValue={destination} />
               </div>
             </fieldset>
             <fieldset className="planner-preferences">
               <legend>Trip details</legend>
               <div className="planner-detail-fields">
-                <label>Start date <span>(optional)</span><input name="start" type="date" /></label>
-                <label>Days<input name="days" type="number" min="1" max="10" defaultValue="3" required /></label>
+                <label>Start date <span>(optional)</span><input name="start" type="date" defaultValue={/^\d{4}-\d{2}-\d{2}$/.test(date) ? date : ""} /></label>
+                <label>Days<input name="days" type="number" min="1" max="10" defaultValue={Number.isInteger(days) && days >= 1 && days <= 10 ? days : 3} required /></label>
                 <label>Travellers<input name="travelers" type="number" min="1" max="20" defaultValue="2" required /></label>
-                <label>Total budget<input name="budget" type="number" min="1" max="10000000" defaultValue="20000" required /></label>
+                <label>Total budget<input name="budget" type="number" min="1" max="10000000" defaultValue={Number.isFinite(budget) && budget >= 1 && budget <= 10000000 ? budget : 20000} required /></label>
                 <label>Currency<select name="currency"><option>INR</option><option>USD</option><option>EUR</option><option>GBP</option></select></label>
               </div>
             </fieldset>

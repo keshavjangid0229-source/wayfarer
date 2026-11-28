@@ -2,8 +2,8 @@
 
 import { useEffect, useState, type KeyboardEvent } from "react";
 
-export function DestinationSearch() {
-  const [value, setValue] = useState("");
+export function DestinationSearch({ label = "To", initialValue = "" }: { label?: string; initialValue?: string }) {
+  const [value, setValue] = useState(initialValue);
   const [search, setSearch] = useState("");
   const [suggestions, setSuggestions] = useState<string[]>([]);
   const [active, setActive] = useState(-1);
@@ -51,7 +51,7 @@ export function DestinationSearch() {
 
   return (
     <div className="destination-search">
-      <label htmlFor="destination">To</label>
+      <label htmlFor="destination">{label}</label>
       <input id="destination" name="to" placeholder="e.g. Darjeeling" maxLength={80}
         role="combobox" aria-required="true" aria-autocomplete="list" aria-expanded={expanded}
         aria-controls="destination-results" aria-activedescendant={expanded && active >= 0 ? "destination-" + active : undefined}
