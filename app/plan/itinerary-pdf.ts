@@ -69,15 +69,20 @@ export async function downloadItinerary(plan: Plan, destinationPhoto?: LandmarkP
   function banner(kicker: string, title: string, featured?: typeof cover) {
     pdf.setFillColor(navy).rect(0, 0, width, 262.5, "F");
     if (featured) pdf.addImage(featured.image, "JPEG", 0, 0, width, 262.5);
-    pdf.setFillColor("#ffffff").rect(23, 25, 164, 211, "F");
+    pdf.setFillColor("#ffffff").rect(30, 33, 149, 201, "F");
     drawLogo(177, 6);
     if (featured) {
       if (featured.postcard) {
-        pdf.addImage(featured.postcard, "PNG", 12, 25, 68, 82);
-        pdf.setFillColor("#a9aeb0").ellipse(43, 27, 2.8, 2.2, "F");
+        pdf.addImage(featured.postcard, "PNG", 9, 24, 77, 96);
+        pdf.setFillColor("#a9aeb0").ellipse(46, 26, 2.8, 2.2, "F");
       }
       pdf.setFont("helvetica", "normal").setFontSize(7).setTextColor(navy);
       pdf.textWithLink(featured.photo.attribution ?? "Photo source and licence", left, 231, { url: featured.photo.creditUrl });
+    }
+    if (title.startsWith("DAY-")) {
+      pdf.setTextColor("#222222").setFont("helvetica", "bold").setFontSize(48);
+      pdf.text(title, 166, 78, { align: "right", charSpace: -.35, horizontalScale: .73 });
+      return;
     }
     const titleX = featured ? 90 : left;
     pdf.setTextColor(navy).setFont("helvetica", "bold").setFontSize(9);
@@ -144,7 +149,7 @@ export async function downloadItinerary(plan: Plan, destinationPhoto?: LandmarkP
   plan.days.forEach((day, index) => {
     pdf.addPage();
     banner("MUSAFIRI TRAVELS  /  " + plan.input.to, "DAY-" + String(index + 1).padStart(2, "0"), photos[index]);
-    y = 119;
+    y = 130;
     const highlight = photos[index]?.photo.name;
     if (highlight && !highlight.endsWith("· destination view") && !highlight.endsWith("· illustrative mountain view")) {
       pdf.setFont("helvetica", "bold").setFontSize(16).setTextColor(navy);
@@ -152,9 +157,19 @@ export async function downloadItinerary(plan: Plan, destinationPhoto?: LandmarkP
       pdf.text(lines, left, y);
       y += lines.length * 7 + 4;
     }
-    write("Morning", day.morning);
-    write("Afternoon", day.afternoon);
-    write("Evening", day.evening);
+    for (const activity of [day.morning, day.afternoon, day.evening]) {
+      pdf.setFont("helvetica", "normal").setFontSize(11).setTextColor("#222222");
+      const lines: string[] = pdf.splitTextToSize(activity.normalize("NFKC"), 123);
+      if (y + lines.length * 5 > 218) {
+        pdf.addPage();
+        banner("MUSAFIRI TRAVELS", "Continued");
+        y = 96;
+        pdf.setFont("helvetica", "normal").setFontSize(11).setTextColor("#222222");
+      }
+      pdf.setFillColor("#222222").circle(42, y - 1.2, .7, "F");
+      pdf.text(lines, 47, y, { lineHeightFactor: 1.28 });
+      y += lines.length * 5 + 5;
+    }
     if (day.estimatedCost !== null) write("Estimated local cost", plan.input.currency + " " + day.estimatedCost);
   });
   pdf.addPage();
