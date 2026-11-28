@@ -186,3 +186,5 @@ dd { margin: 2px 0 0; }
 .day-landmark[data-photos="1"] { grid-template-columns: 1fr; }
 .day-landmark[data-photos="3"] figure:first-child { grid-row: span 2; }
 .day-photo-credit + .day-photo-credit { margin-inline-start: 1rem; }
+
+.itinerary-actions { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: flex-end; }

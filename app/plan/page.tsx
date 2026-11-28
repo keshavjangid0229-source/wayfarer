@@ -10,23 +10,25 @@ import type { Plan } from "@/lib/trip";
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
 const supabase = url && key ? createClient(url, key) : null;
+type GeneratedPlan = Plan & { emailTicket?: string };
 type SavedTrip = { id: string; title: string; itinerary: Plan };
 
 export default function Planner() {
   const [session, setSession] = useState<Session | null>(null);
-  const [plan, setPlan] = useState<Plan | null>(null);
+  const [plan, setPlan] = useState<GeneratedPlan | null>(null);
   const [saved, setSaved] = useState<SavedTrip[]>([]);
   const [showSaved, setShowSaved] = useState(false);
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState("");
   const [tripError, setTripError] = useState("");
+  const [showEmail, setShowEmail] = useState(false);
+  const [emailBusy, setEmailBusy] = useState(false);
+  const [emailNotice, setEmailNotice] = useState("");
 
   useEffect(() => {
-    if (!supabase) {
-      try { setSaved(JSON.parse(localStorage.getItem("wayfarer-trips") ?? "[]")); }
-      catch { setSaved([]); }
-      return;
-    }
+    try { setSaved(JSON.parse(localStorage.getItem("wayfarer-trips") ?? "[]")); }
+    catch { setSaved([]); }
+    if (!supabase) return;
     const { data } = supabase.auth.onAuthStateChange((_, value) => setSession(value));
     return () => data.subscription.unsubscribe();
   }, []);
@@ -51,26 +53,19 @@ export default function Planner() {
       return;
     }
     setBusy(true);
+    setShowEmail(false);
+    setEmailNotice("");
     setTripError("");
     setNotice("");
     try {
       const input = Object.fromEntries(fields);
       const response = await fetch("/api/plan", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          ...(session ? { Authorization: "Bearer " + session.access_token } : {}),
-        },
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify(input),
         signal: AbortSignal.timeout(45_000),
       });
       const data = await response.json().catch(() => null);
-      if (response.status === 401 && supabase) {
-        setShowSaved(true);
-        setNotice("Sign in to generate a trip, then submit the form again.");
-        requestAnimationFrame(() => document.getElementById("planner-sign-in")?.focus());
-        return;
-      }
       if (!response.ok) throw new Error(data?.error ?? "The planner is unavailable. Please try again.");
       if (!Array.isArray(data?.days)) throw new Error("The planner returned an incomplete itinerary. Please try again.");
       setPlan(data);
@@ -103,8 +98,7 @@ export default function Planner() {
     if (!plan) return;
     setNotice("");
     const title = plan.input.from + " to " + plan.input.to;
-    if (supabase) {
-      if (!session) { await openSaved(); return; }
+    if (supabase && session) {
       try {
         const response = await fetch("/api/trips", {
           method: "POST",
@@ -119,7 +113,8 @@ export default function Planner() {
       }
       return;
     }
-    const next = [{ id: crypto.randomUUID(), title, itinerary: plan }, ...saved];
+    const { emailTicket: _ticket, ...itinerary } = plan;
+    const next = [{ id: crypto.randomUUID(), title, itinerary }, ...saved];
     try {
       localStorage.setItem("wayfarer-trips", JSON.stringify(next));
       setSaved(next);
@@ -127,11 +122,31 @@ export default function Planner() {
     } catch { setNotice("This browser could not save the trip."); }
   }
 
-  async function signIn(event: FormEvent<HTMLFormElement>) {
+  async function emailItinerary(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const email = String(new FormData(event.currentTarget).get("email"));
-    const result = await supabase?.auth.signInWithOtp({ email, options: { emailRedirectTo: window.location.origin + "/plan" } });
-    setNotice(result?.error?.message ?? "Check your email for the sign-in link.");
+    if (!plan?.emailTicket) {
+      setEmailNotice("Email delivery is unavailable for this itinerary. Try generating a new plan when email is configured.");
+      return;
+    }
+    const email = String(new FormData(event.currentTarget).get("email") ?? "").trim();
+    setEmailBusy(true);
+    setEmailNotice("");
+    try {
+      const response = await fetch("/api/email-itinerary", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, ticket: plan.emailTicket }),
+        signal: AbortSignal.timeout(15_000),
+      });
+      const data = await response.json().catch(() => null);
+      if (!response.ok) throw new Error(data?.error ?? "Could not send the itinerary.");
+      setEmailNotice("Your itinerary was sent. Check your inbox.");
+      setShowEmail(false);
+    } catch (error) {
+      setEmailNotice(error instanceof Error ? error.message : "Could not send the itinerary.");
+    } finally {
+      setEmailBusy(false);
+    }
   }
 
   const money = (amount: number, currency: string) =>
@@ -167,18 +182,26 @@ export default function Planner() {
           {showSaved ? (
             <section className="card results">
               <div className="title"><h2>My trips</h2><button className="quiet" onClick={() => { setShowSaved(false); setNotice(""); }}>Close</button></div>
-              {supabase && !session ? (
-                <form className="signin" onSubmit={signIn}><label>Email<input id="planner-sign-in" name="email" type="email" required /></label><button className="primary">Send sign-in link</button></form>
-              ) : saved.length ? (
-                <ul>{saved.map(trip => <li key={trip.id}><button className="quiet" onClick={() => { setPlan(trip.itinerary); setShowSaved(false); setNotice(""); }}>{trip.title} · {trip.itinerary.input.days} days</button></li>)}</ul>
+              {saved.length ? (
+                <ul>{saved.map(trip => <li key={trip.id}><button className="quiet" onClick={() => { setPlan(trip.itinerary); setShowSaved(false); setNotice(""); setShowEmail(false); setEmailNotice(""); }}>{trip.title} · {trip.itinerary.input.days} days</button></li>)}</ul>
               ) : <p>No saved trips yet.</p>}
             </section>
           ) : plan && (
             <section className="results" id="trip-result" tabIndex={-1} aria-label="Trip itinerary">
               <div className="title">
                 <div><h2>{plan.input.from} to {plan.input.to}</h2><p>{plan.input.days} days · {plan.input.travelers} traveller(s) · {money(plan.input.budget, plan.input.currency)} group budget</p></div>
-                <button className="quiet" onClick={saveTrip}>Save trip</button>
+                <div className="itinerary-actions">
+                  <button className="quiet" onClick={saveTrip}>Save trip</button>
+                  <button className="quiet" onClick={() => { setShowEmail(!showEmail); setEmailNotice(""); }} aria-expanded={showEmail}>Email itinerary</button>
+                </div>
               </div>
+              {showEmail && (
+                <form className="signin" onSubmit={emailItinerary}>
+                  <label>Email address<input name="email" type="email" autoComplete="email" required maxLength={254} /></label>
+                  <button className="primary" disabled={emailBusy}>{emailBusy ? "Sending…" : "Send itinerary"}</button>
+                </form>
+              )}
+              {emailNotice && <p className="status" role="status">{emailNotice}</p>}
               {plan.suggested && <p className="demo">Suggested itinerary from local places. AI planning was unavailable.</p>}
               {plan.demo && <p className="demo">Sample itinerary · Delhi to Manali</p>}
               <h3>Getting there</h3>

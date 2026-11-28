@@ -27,7 +27,7 @@ const nextConfig: NextConfig = {
       throw new Error("WAYFARER_BACKEND_URL must be an HTTP(S) origin.");
     }
     return {
-      beforeFiles: ["/api/plan", "/api/trips", "/api/destinations"].map(source => ({
+      beforeFiles: ["/api/plan", "/api/trips", "/api/destinations", "/api/email-itinerary"].map(source => ({
         source,
         destination: backend.origin + source,
       })),

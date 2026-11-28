@@ -1,5 +1,6 @@
 import { comparable, knownPhotosForDay, photoForLandmark } from "@/lib/landmark-photo";
-import { authenticate } from "@/lib/server-auth";
+import { makeEmailTicket } from "@/lib/itinerary-email";
+import { requestClient, requestLimit } from "@/lib/request-limit";
 import { readJson } from "@/lib/request-body";
 import { z } from "zod";
 import { itinerary, tripInput, type Plan } from "@/lib/trip";
@@ -49,17 +50,11 @@ async function placesFor(destination: string, key: string) {
   return groups.flat();
 }
 
-const generationLimit = new Map<string, { remaining: number; resetAt: number }>();
+const globalGenerationLimit = requestLimit(30, 60_000);
+const clientGenerationLimit = requestLimit(5, 60_000);
 
-function consumeGeneration(userId: string) {
-  const now = Date.now();
-  for (const [id, window] of generationLimit) {
-    if (window.resetAt <= now) generationLimit.delete(id);
-  }
-  const limit = generationLimit.get(userId) ?? { remaining: 5, resetAt: now + 60_000 };
-  if (limit.remaining === 0) return Math.max(1, Math.ceil((limit.resetAt - now) / 1000));
-  generationLimit.set(userId, { ...limit, remaining: limit.remaining - 1 });
-  return 0;
+function planResponse(plan: Plan) {
+  return Response.json({ ...plan, emailTicket: makeEmailTicket(plan) });
 }
 
 export async function POST(request: Request) {
@@ -81,13 +76,11 @@ export async function POST(request: Request) {
       morning: "Free time to revisit a favorite spot.", afternoon: "Explore at your own pace.",
       evening: "Keep the evening open.", estimatedCost: null,
     });
-    return Response.json({ input, days, places: samplePlaces, transport: demoTransport(), budgetSummary: budgetSummary(input, days), demo: true } satisfies Plan);
+    return planResponse({ input, days, places: samplePlaces, transport: demoTransport(), budgetSummary: budgetSummary(input, days), demo: true } satisfies Plan);
   }
 
   if (process.env.NODE_ENV === "production") {
-    const auth = await authenticate(request);
-    if (auth.error) return auth.error;
-    const retryAfter = consumeGeneration(auth.userId);
+    const retryAfter = globalGenerationLimit("all") || clientGenerationLimit(requestClient(request));
     if (retryAfter) return Response.json(
       { error: "Too many trip requests. Try again in a minute." },
       { status: 429, headers: { "Retry-After": String(retryAfter) } },
@@ -166,7 +159,7 @@ export async function POST(request: Request) {
       return [...new Map([...photos, ...knownPhotosForDay(activities, input.to)].flatMap(photo => photo ? [[photo.url, photo] as const] : [])).values()].slice(0, 3);
     }));
     const dayPhotos = dayGalleries.map(photos => photos[0] ?? null);
-    return Response.json({ ...generated, input, places, transport, dayPhotos, dayGalleries, suggested, budgetSummary: budgetSummary(input, generated.days), demo: false } satisfies Plan);
+    return planResponse({ ...generated, input, places, transport, dayPhotos, dayGalleries, suggested, budgetSummary: budgetSummary(input, generated.days), demo: false } satisfies Plan);
   } catch (error) {
     if (error instanceof Error && error.name === "TimeoutError") {
       return Response.json({ error: "The travel service took too long. Please try again." }, { status: 504 });
