@@ -43,7 +43,7 @@ const nextConfig: NextConfig = {
       throw new Error("Production backend requests must use HTTPS.");
     }
     return {
-      beforeFiles: ["/api/plan", "/api/trips", "/api/destinations", "/api/email-itinerary"].map(source => ({
+      beforeFiles: ["/api/plan", "/api/trips", "/api/destinations", "/api/email-itinerary", "/api/health"].map(source => ({
         source,
         destination: backend.origin + source,
       })),

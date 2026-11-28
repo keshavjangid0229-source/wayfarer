@@ -29,3 +29,9 @@ To deliver itinerary email, configure RESEND_API_KEY, ITINERARY_EMAIL_FROM (a ve
 Use a Blaze-enabled Firebase project and Firebase App Hosting with the Next.js source at the repository root. The App Hosting YAML references runtime credentials in Cloud Secret Manager and initially keeps one instance maximum. Configure the Supabase URL and publishable key in the Firebase backend environment. Optional mail credentials can be added there as runtime secrets once a verified sender exists. Leave WAYFARER_BACKEND_URL unset on Firebase. Keep production API calls on the web origin through the Next.js rewrites.
 
 Deploy Firebase first and verify the API routes over HTTPS, including guest generation, unauthenticated storage rejection, and destination lookup. Set WAYFARER_BACKEND_URL on the frontend to the verified Firebase origin, redeploy the frontend, and repeat the tests through the public website. Retire the old Vercel backend after the cutover is verified.
+
+## Render backend
+
+Create a Render Blueprint from the private Wayfarer repository using render.yaml. Paste the provider values into Render's environment settings. The health route checks required configuration without calling paid providers. Add Resend credentials only when a verified sender is available. Leave WAYFARER_BACKEND_URL unset on Render. Free instances sleep when idle, so an initial request can be slow.
+
+Verify /api/health, guest itinerary generation, autocomplete, and signed-out saved-trip protection on Render. Then change WAYFARER_BACKEND_URL on the Vercel frontend to the verified HTTPS Render origin and redeploy it. Confirm the same checks through the website before retiring the old Vercel backend.
