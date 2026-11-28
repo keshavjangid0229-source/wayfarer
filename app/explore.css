@@ -435,3 +435,15 @@
   .explore-form label { font-size: clamp(.78rem, 1.16vw, 1rem); white-space: nowrap; }
   .explore-trip-details label { font-size: .78rem; }
 }
+
+.explore-trip-options { grid-column: 1 / -1; margin: 4px 6px 0; }
+.explore-trip-options summary { width: fit-content; padding: 5px 7px; font-size: .75rem; font-weight: 680; cursor: pointer; }
+@media (min-width: 700px) and (max-width: 899px) {
+  .explore-form { grid-template-columns: minmax(0,1.23fr) minmax(0,1.13fr) minmax(0,.74fr) minmax(0,.9fr) auto; gap: 0; padding-inline: 10px; }
+  .explore-form .explore-primary { grid-column: auto; padding-inline: 10px; font-size: .78rem; }
+  .explore-form .explore-primary svg { display: none; }
+  .explore-field { padding-inline: 7px; gap: 5px; }
+  .explore-field > svg { width: 14px; height: 14px; flex-basis: 14px; }
+  .explore-form label, .explore-form input, .explore-form select { font-size: .74rem; min-width: 0; }
+  .explore-form :is(input,select) { width: 100%; }
+}
