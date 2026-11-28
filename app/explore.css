@@ -253,3 +253,62 @@
   .explore-header nav a { transition: none; }
   .explore-header nav a:hover { transform: none; }
 }
+
+.explore-guide {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin-top: clamp(28px, 4vw, 62px);
+  padding: clamp(18px, 4vw, 60px);
+  border: 1px solid var(--explore-edge);
+  border-radius: clamp(18px, 2.2vw, 32px);
+  scroll-margin-top: 20px;
+}
+.explore-guide-photo { z-index: -2; object-fit: cover; object-position: center 63%; }
+.explore-how .explore-guide-photo { object-position: center 70%; }
+.explore-guide::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(105deg, #061c16ee, #061c1670), linear-gradient(transparent 25%, #061c16a8);
+}
+.explore-guide h2 { font-size: clamp(1.75rem, 3vw, 3rem); line-height: 1.1; }
+.explore-guide-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  max-width: 64rem;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.explore-how .explore-guide-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.explore-guide-card {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+  padding: clamp(12px, 2vw, 24px);
+  border: 1px solid var(--explore-edge);
+  border-radius: 16px;
+  background: #102a22b8;
+  backdrop-filter: blur(10px);
+}
+.explore-guide-card strong { font-size: clamp(1rem, 1.5vw, 1.3rem); }
+.explore-guide-card > span:last-child { font-size: .9rem; }
+.explore-guide-accent { color: var(--explore-lime); font-size: .83rem; font-weight: 750; }
+.explore-guide a.explore-guide-card { transition: transform 180ms ease, border-color 180ms ease, background-color 180ms ease; }
+.explore-guide a.explore-guide-card:hover, .explore-guide a.explore-guide-card:focus-visible { border-color: var(--explore-lime); background-color: #14382cdb; }
+.explore-guide a.explore-guide-card:hover { transform: translateY(-2px); }
+.explore-how .explore-primary { margin-top: 18px; }
+@media (max-width: 680px) {
+  .explore-how .explore-guide-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 400px) {
+  .explore-packages .explore-guide-grid { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .explore-guide a.explore-guide-card { transition: none; }
+  .explore-guide a.explore-guide-card:hover { transform: none; }
+}

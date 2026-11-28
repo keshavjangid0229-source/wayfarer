@@ -56,17 +56,31 @@ export default function Home() {
           <button className="explore-primary"><span aria-hidden="true">⌕</span> Plan My Trip</button>
         </form>
         <ExploreDestinations />
-        <section className="explore-guide" id="packages">
-          <h2>Packages</h2>
-          <p>Start with a sample trip length and customize your itinerary in the planner.</p>
-          <div className="explore-actions">
-            <Link className="explore-secondary" href="/plan?days=2&style=Weekend">Weekend escape · 2 days</Link>
-            <Link className="explore-secondary" href="/plan?days=5&style=Adventure">Adventure break · 5 days</Link>
+        <section className="explore-guide explore-packages" id="packages" aria-labelledby="packages-title">
+          <Image className="explore-guide-photo" src="/musafiri/03-2200.webp" alt="" fill sizes="(max-width: 760px) 100vw, 88vw" />
+          <h2 id="packages-title">Packages</h2>
+          <p>Pick a starting itinerary and make it your own.</p>
+          <div className="explore-guide-grid">
+            <Link className="explore-guide-card" href="/plan?days=2&style=Weekend">
+              <span className="explore-guide-accent">2 days</span>
+              <strong>Weekend escape</strong>
+              <span>Plan a short getaway <span aria-hidden="true">↗</span></span>
+            </Link>
+            <Link className="explore-guide-card" href="/plan?days=5&style=Adventure">
+              <span className="explore-guide-accent">5 days</span>
+              <strong>Adventure break</strong>
+              <span>Plan a longer trip <span aria-hidden="true">↗</span></span>
+            </Link>
           </div>
         </section>
-        <section className="explore-guide" id="how-it-works">
-          <h2>How It Works</h2>
-          <p>Choose a destination, add your trip details, then generate a day-by-day itinerary.</p>
+        <section className="explore-guide explore-how" id="how-it-works" aria-labelledby="how-title">
+          <Image className="explore-guide-photo" src="/musafiri/04-2200.webp" alt="" fill sizes="(max-width: 760px) 100vw, 88vw" />
+          <h2 id="how-title">How It Works</h2>
+          <ol className="explore-guide-grid">
+            <li className="explore-guide-card"><span className="explore-guide-accent">01</span><strong>Choose a destination</strong><span>Enter where you want to go.</span></li>
+            <li className="explore-guide-card"><span className="explore-guide-accent">02</span><strong>Set your trip details</strong><span>Add dates, budget and travellers.</span></li>
+            <li className="explore-guide-card"><span className="explore-guide-accent">03</span><strong>Build your itinerary</strong><span>Get a day-by-day plan and ways to get there.</span></li>
+          </ol>
           <Link className="explore-primary" href="/plan">Plan a Trip <span aria-hidden="true">→</span></Link>
         </section>
       </div>
