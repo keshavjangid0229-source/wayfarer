@@ -22,10 +22,19 @@ export function ExploreDestinations() {
   const shown = filter ? destinations.filter(place => place.categories.includes(filter)) : destinations;
 
   useEffect(() => {
-    try {
-      const saved: unknown = JSON.parse(localStorage.getItem("wayfarer-favorite-destinations") ?? "[]");
-      if (Array.isArray(saved)) setFavorites(saved.filter(name => destinations.some(place => place.name === name)));
-    } catch {}
+    function loadFavorites() {
+      try {
+        const saved: unknown = JSON.parse(localStorage.getItem("wayfarer-favorite-destinations") ?? "[]");
+        if (Array.isArray(saved)) setFavorites(saved.filter(name => destinations.some(place => place.name === name)));
+      } catch {}
+    }
+
+    const frame = requestAnimationFrame(loadFavorites);
+    window.addEventListener("storage", loadFavorites);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("storage", loadFavorites);
+    };
   }, []);
 
   function toggleFavorite(name: string) {
