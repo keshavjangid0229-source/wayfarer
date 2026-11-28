@@ -418,3 +418,20 @@
 @media (prefers-reduced-motion: reduce) {
   .explore-hero .explore-primary, .explore-hero .explore-primary span:last-child { transition: none; }
 }
+
+@media (min-width: 900px) {
+  .explore-header { grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr); gap: 12px; }
+  .explore-header nav { flex-wrap: nowrap; }
+  .explore-header nav a { padding-inline: clamp(9px, 1.35vw, 25px); }
+  .explore-hero { padding-block: clamp(38px, 6vh, 64px) clamp(22px, 4vh, 36px); }
+  .explore-form {
+    grid-template-columns: minmax(0, 1.28fr) minmax(0, 1.08fr) minmax(0, .86fr) minmax(0, .95fr) auto;
+    gap: 0;
+    padding-inline: clamp(12px, 1.5vw, 25px);
+  }
+  .explore-form .explore-primary { grid-column: auto; padding-inline: clamp(12px, 1.5vw, 24px); }
+  .explore-field { gap: clamp(6px, .8vw, 10px); padding-inline: clamp(8px, 1vw, 18px); }
+  .explore-field + .explore-field { border-left: 1px solid var(--explore-edge); }
+  .explore-form label { font-size: clamp(.78rem, 1.16vw, 1rem); white-space: nowrap; }
+  .explore-trip-details label { font-size: .78rem; }
+}
