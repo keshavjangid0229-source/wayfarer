@@ -4,7 +4,7 @@ import "./globals.css";
 import { ScrollMotion } from "./scroll-motion";
 
 export const metadata: Metadata = {
-  title: "Wayfarer | AI Travel Planner",
+  title: "Musafiri Travels | AI Travel Planner",
   description: "Plan how to get there and what to do each day.",
 };
 

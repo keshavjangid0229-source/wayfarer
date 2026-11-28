@@ -2,7 +2,7 @@
 
 import { useEffect, useState, type KeyboardEvent } from "react";
 
-export function DestinationSearch({ label = "To", initialValue = "" }: { label?: string; initialValue?: string }) {
+export function DestinationSearch({ label = "To", initialValue = "", placeholder = "e.g. Darjeeling", required = false }: { label?: string; initialValue?: string; placeholder?: string; required?: boolean }) {
   const [value, setValue] = useState(initialValue);
   const [search, setSearch] = useState("");
   const [suggestions, setSuggestions] = useState<string[]>([]);
@@ -52,7 +52,7 @@ export function DestinationSearch({ label = "To", initialValue = "" }: { label?:
   return (
     <div className="destination-search">
       <label htmlFor="destination">{label}</label>
-      <input id="destination" name="to" placeholder="e.g. Darjeeling" maxLength={80}
+      <input id="destination" name="to" placeholder={placeholder} required={required} maxLength={80}
         role="combobox" aria-required="true" aria-autocomplete="list" aria-expanded={expanded}
         aria-controls="destination-results" aria-activedescendant={expanded && active >= 0 ? "destination-" + active : undefined}
         autoComplete="off" value={value} onFocus={() => setFocused(true)} onBlur={() => setFocused(false)}

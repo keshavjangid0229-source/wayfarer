@@ -9,11 +9,11 @@ const filters = [
   ["Spiritual", "♜"], ["Weekend", "☕"], ["Family", "♧"], ["Luxury", "◇"],
 ] as const;
 const destinations = [
-  { name: "Shoja", region: "Himachal Pradesh", photo: "valley", categories: ["Mountains", "Nature", "Photography", "Weekend"] },
-  { name: "Rishikesh", region: "Uttarakhand", photo: "sunrise", categories: ["Mountains", "Nature", "Spiritual", "Weekend", "Family"] },
-  { name: "Munnar", region: "Kerala", photo: "tea-hills", categories: ["Mountains", "Nature", "Photography", "Family", "Luxury"] },
-  { name: "Narkanda", region: "Himachal Pradesh", photo: "winter-forest", categories: ["Mountains", "Nature", "Trekking", "Weekend"] },
-  { name: "Poon Hill", region: "Nepal", photo: "poon-hill", categories: ["Mountains", "Nature", "Photography", "Trekking"] },
+  { name: "Shoja", region: "Himachal Pradesh", photo: "01", categories: ["Mountains", "Nature", "Photography", "Weekend"] },
+  { name: "Rishikesh", region: "Uttarakhand", photo: "02", categories: ["Mountains", "Nature", "Spiritual", "Weekend", "Family"] },
+  { name: "Munnar", region: "Kerala", photo: "03", categories: ["Mountains", "Nature", "Photography", "Family", "Luxury"] },
+  { name: "Narkanda", region: "Himachal Pradesh", photo: "04", categories: ["Mountains", "Nature", "Trekking", "Weekend"] },
+  { name: "Poon Hill", region: "Nepal", photo: "05", categories: ["Mountains", "Nature", "Photography", "Trekking"] },
 ];
 
 export function ExploreDestinations() {
@@ -57,17 +57,18 @@ export function ExploreDestinations() {
           <div><h2 id="destination-heading">Popular Destinations</h2><p>Handpicked places for your next adventure</p></div>
           <button type="button" onClick={() => setFilter(null)}>Explore All <span aria-hidden="true">→</span></button>
         </div>
-        <div className="explore-cards">
+        <div className="explore-cards" aria-describedby="photo-note">
           {shown.map(place => (
             <article className="explore-card" key={place.name}>
               <Link href={"/plan?to=" + encodeURIComponent(place.name + ", " + place.region)}>
-                <Image src={"/explore/" + place.photo + ".webp"} alt="" fill sizes="(max-width: 640px) 68vw, (max-width: 950px) 32vw, 20vw" />
+                <Image src={"/musafiri/" + place.photo + "-720.webp"} alt="" fill sizes="(max-width: 640px) 68vw, (max-width: 950px) 32vw, 20vw" />
                 <span><strong>⌖ {place.name}</strong><small>{place.region}</small></span>
               </Link>
               <button type="button" className="explore-favorite" aria-label={"Favorite " + place.name} aria-pressed={favorites.includes(place.name)} onClick={() => toggleFavorite(place.name)}>{favorites.includes(place.name) ? "♥" : "♡"}</button>
             </article>
           ))}
         </div>
+        <small className="explore-photo-note" id="photo-note">Landscape photos are illustrative.</small>
       </section>
     </div>
   );

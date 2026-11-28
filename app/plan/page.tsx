@@ -40,11 +40,15 @@ function Planner() {
   const [emailNotice, setEmailNotice] = useState("");
 
   useEffect(() => {
-    try { setSaved(JSON.parse(localStorage.getItem("wayfarer-trips") ?? "[]")); }
-    catch { setSaved([]); }
-    if (!supabase) return;
-    const { data } = supabase.auth.onAuthStateChange((_, value) => setSession(value));
-    return () => data.subscription.unsubscribe();
+    const frame = requestAnimationFrame(() => {
+      try { setSaved(JSON.parse(localStorage.getItem("wayfarer-trips") ?? "[]")); }
+      catch { setSaved([]); }
+    });
+    const auth = supabase?.auth.onAuthStateChange((_, value) => setSession(value));
+    return () => {
+      cancelAnimationFrame(frame);
+      auth?.data.subscription.unsubscribe();
+    };
   }, []);
 
   useEffect(() => {
@@ -127,7 +131,8 @@ function Planner() {
       }
       return;
     }
-    const { emailTicket: _ticket, ...itinerary } = plan;
+    const itinerary = { ...plan };
+    delete itinerary.emailTicket;
     const next = [{ id: crypto.randomUUID(), title, itinerary }, ...saved];
     try {
       localStorage.setItem("wayfarer-trips", JSON.stringify(next));
