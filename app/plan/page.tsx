@@ -26,6 +26,8 @@ function Planner() {
   const date = search.get("start") ?? "";
   const days = Number(search.get("days"));
   const budget = Number(search.get("budget"));
+  const style = search.get("style") ?? "";
+  const tripStyle = ["Adventure", "Nature", "Photography", "Trekking", "Spiritual", "Weekend", "Family", "Luxury"].includes(style) ? style : "";
   const [session, setSession] = useState<Session | null>(null);
   const [plan, setPlan] = useState<GeneratedPlan | null>(null);
   const [saved, setSaved] = useState<SavedTrip[]>([]);
@@ -191,6 +193,7 @@ function Planner() {
             </fieldset>
             <fieldset className="planner-preferences">
               <legend>Trip details</legend>
+              {tripStyle && <p>Trip style: {tripStyle}</p>}
               <div className="planner-detail-fields">
                 <label>Start date <span>(optional)</span><input name="start" type="date" defaultValue={/^\d{4}-\d{2}-\d{2}$/.test(date) ? date : ""} /></label>
                 <label>Days<input name="days" type="number" min="1" max="10" defaultValue={Number.isInteger(days) && days >= 1 && days <= 10 ? days : 3} required /></label>
