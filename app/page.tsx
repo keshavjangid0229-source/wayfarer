@@ -48,7 +48,7 @@ export default function Home() {
       <div className="explore-shell">
         <Suspense fallback={<p>Loading trip planner…</p>}><LandingPlanner /></Suspense>
         <ExploreDestinations />
-        <section className="explore-guide explore-packages" id="packages" aria-labelledby="packages-title">
+        <section className="explore-guide explore-packages" id="packages" data-landing-reveal aria-labelledby="packages-title">
           <Image className="explore-guide-photo" src="/musafiri/03-2200.webp" alt="" fill sizes="(max-width: 760px) 100vw, 88vw" />
           <h2 id="packages-title">Packages</h2>
           <p>Pick a starting itinerary and make it your own.</p>
@@ -67,7 +67,7 @@ export default function Home() {
             </Link>
           </div>
         </section>
-        <section className="explore-guide explore-how" id="how-it-works" aria-labelledby="how-title">
+        <section className="explore-guide explore-how" id="how-it-works" data-landing-reveal aria-labelledby="how-title">
           <Image className="explore-guide-photo" src="/musafiri/04-2200.webp" alt="" fill sizes="(max-width: 760px) 100vw, 88vw" />
           <div className="explore-how-layout">
             <div className="explore-how-intro"><h2 id="how-title">How It Works</h2><Link className="explore-primary" href="#trip-planner">Plan a Trip <span aria-hidden="true">→</span></Link></div>

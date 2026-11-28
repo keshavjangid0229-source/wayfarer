@@ -63,7 +63,7 @@ export function ExploreDestinations() {
           </button>
         ))}
       </div>
-      <section className="explore-destinations" id="destinations" aria-labelledby="destination-heading">
+      <section className="explore-destinations" id="destinations" data-landing-reveal aria-labelledby="destination-heading">
         <div className="explore-section-head">
           <div><h2 id="destination-heading">Popular Destinations</h2><p>Handpicked places for your next adventure</p></div>
           <button type="button" onClick={() => setFilter(null)}>Explore All <span aria-hidden="true">→</span></button>

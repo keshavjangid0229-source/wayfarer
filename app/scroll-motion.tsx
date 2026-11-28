@@ -19,6 +19,17 @@ export function ScrollMotion() {
       gsap.ticker.add(tick);
       document.documentElement.classList.add("scroll-motion");
       const hero = gsap.context(() => {
+        for (const section of document.querySelectorAll("[data-landing-reveal]")) {
+          if (section.getBoundingClientRect().top < window.innerHeight * .9) continue;
+          gsap.fromTo(section, { opacity: .45, y: 24 }, {
+            opacity: 1,
+            y: 0,
+            duration: .8,
+            ease: "power3.out",
+            clearProps: "opacity,transform",
+            scrollTrigger: { trigger: section, start: "top 94%", once: true },
+          });
+        }
         for (const section of document.querySelectorAll(".trailer-scene")) {
           const image = section.querySelector(".trailer-image");
           if (!image) continue;

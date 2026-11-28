@@ -403,3 +403,18 @@
 @media (max-width: 520px) {
   .explore-trip-details { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
+
+.explore-hero .explore-primary {
+  transition: transform 200ms ease, background-color 200ms ease, box-shadow 200ms ease;
+}
+.explore-hero .explore-primary span:last-child { transition: transform 200ms ease; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .explore-hero .explore-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 9px 24px #0a211d8c, 0 0 18px #98f36c55;
+  }
+  .explore-hero .explore-primary:hover span:last-child { transform: translateX(4px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .explore-hero .explore-primary, .explore-hero .explore-primary span:last-child { transition: none; }
+}
