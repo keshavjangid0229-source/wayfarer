@@ -8,7 +8,7 @@ export default function Home() {
   return (
     <main className="explore-home" id="home">
       <div className="explore-background" aria-hidden="true">
-        <Image src="/musafiri/01-2200.webp" alt="" fill priority sizes="100vw" />
+        <Image src="/musafiri/valley-hero.webp" alt="" fill priority quality={90} sizes="(max-width: 1100px) 1100px, 100vw" />
       </div>
 <header className="explore-shell explore-header">
         <Link href="/" className="explore-brand">
