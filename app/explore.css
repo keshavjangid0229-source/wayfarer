@@ -447,3 +447,4 @@
   .explore-form label, .explore-form input, .explore-form select { font-size: .74rem; min-width: 0; }
   .explore-form :is(input,select) { width: 100%; }
 }
+.scroll-word { display: inline-block; white-space: pre; }

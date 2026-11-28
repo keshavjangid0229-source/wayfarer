@@ -37,7 +37,10 @@ export default function Home() {
 
       <section className="explore-shell explore-hero" aria-labelledby="home-title">
         <p className="explore-kicker">Plan · Explore · Travel</p>
-        <h1 id="home-title">Manzil Se Zyada,<br /><em>Safar Ka Maza</em></h1>
+        <h1 id="home-title" aria-label="Manzil Se Zyada, Safar Ka Maza">
+          <span aria-hidden="true">{["Manzil", "Se", "Zyada,"].map(word => <span className="scroll-word" key={word}>{word} </span>)}</span><br />
+          <em aria-hidden="true">{["Safar", "Ka", "Maza"].map(word => <span className="scroll-word" key={word}>{word} </span>)}</em>
+        </h1>
         <p className="explore-description">Plan your perfect trip with Musafiri — discover hidden gems, build itineraries, and travel your way.</p>
         <div className="explore-actions">
           <Link className="explore-primary" href="#trip-planner"><span aria-hidden="true">✦</span> Plan a Trip <span aria-hidden="true">→</span></Link>

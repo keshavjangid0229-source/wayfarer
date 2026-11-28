@@ -200,3 +200,32 @@
 .itinerary-transport-heading { display: flex; align-items: center; gap: 12px; }
 .itinerary-mode-icon { display: grid; place-items: center; flex: 0 0 42px; height: 42px; border: 1px solid #cbf9b952; border-radius: 13px; color: #c1f5a5; background: #a9f78916; }
 .planner-dashboard .itinerary-transport .tile p { line-height: 1.55; margin: 12px 0 0; }
+
+.itinerary-scroll-caption { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .scroll-motion .itinerary-scroll-caption {
+    display: grid;
+    position: sticky;
+    top: 12px;
+    z-index: 3;
+    pointer-events: none;
+    height: 0;
+    justify-items: center;
+  }
+  .itinerary-scroll-caption span {
+    grid-area: 1 / 1;
+    align-self: start;
+    max-width: 90%;
+    opacity: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    padding: 8px 18px;
+    border: 1px solid var(--planner-border);
+    border-radius: 999px;
+    background: #102e26ed;
+    backdrop-filter: blur(12px);
+    font-size: .8rem;
+  }
+  .itinerary-scroll-caption b { margin-inline: .4em; color: var(--planner-accent); }
+}

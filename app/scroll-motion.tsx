@@ -19,6 +19,14 @@ export function ScrollMotion() {
       gsap.ticker.add(tick);
       document.documentElement.classList.add("scroll-motion");
       const hero = gsap.context(() => {
+        const heading = document.querySelector("#home-title");
+        if (heading) {
+          gsap.timeline({ scrollTrigger: { trigger: heading, start: "top 45%", end: "bottom top", scrub: 1 } })
+            .fromTo(heading.querySelectorAll(".scroll-word"), { y: 9, opacity: .78, filter: "blur(2px)" }, {
+              y: 0, opacity: 1, filter: "blur(0px)", stagger: .06, duration: .55,
+            })
+            .to(heading.querySelectorAll(".scroll-word"), { y: -12, opacity: .2, filter: "blur(3px)", stagger: .045, duration: .45 });
+        }
         for (const section of document.querySelectorAll("[data-landing-reveal]")) {
           if (section.getBoundingClientRect().top < window.innerHeight * .9) continue;
           gsap.fromTo(section, { opacity: .45, y: 24 }, {
@@ -55,10 +63,24 @@ export function ScrollMotion() {
           const mosaic = scene.classList.contains("day-mosaic");
           const motion = gsap.context(() => {
             if (scene.matches(".itinerary-day")) {
+              const index = Number(scene.id.replace("day-", "")) - 1;
+              const caption = scene.parentElement?.querySelectorAll(".itinerary-scroll-caption > span")[index];
+              if (caption) {
+                gsap.timeline({
+                  scrollTrigger: { trigger: scene, start: "top 45%", end: "bottom 45%", scrub: 1 },
+                }).fromTo(caption, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: .18 })
+                  .to(caption, { opacity: 1, duration: .64 })
+                  .to(caption, { opacity: 0, y: -8, duration: .18 });
+              }
+              const labels = scene.querySelectorAll(".itinerary-day-copy h4, .itinerary-day-copy dt");
+              gsap.fromTo(labels, { y: 12, opacity: .55, filter: "blur(4px)" }, {
+                y: 0, opacity: 1, filter: "blur(0px)", stagger: .07,
+                scrollTrigger: { trigger: scene, start: "top 90%", end: "top 42%", scrub: 1 },
+              });
               const content = [...scene.children];
               gsap.fromTo(content, { opacity: .3, y: 18 }, {
                 opacity: 1, y: 0, ease: "none",
-                scrollTrigger: { trigger: scene, start: "top bottom", end: "top 72%", scrub: true },
+                scrollTrigger: { trigger: scene, start: "top bottom", end: "top 72%", scrub: 1 },
               });
               gsap.to(scene, {
                 opacity: .2, ease: "none", immediateRender: false,

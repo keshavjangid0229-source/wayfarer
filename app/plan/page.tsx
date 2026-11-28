@@ -300,7 +300,11 @@ function Planner() {
               <nav className="day-links" aria-label="Itinerary days">
                 {plan.days.map((_, index) => <a key={index} href={"#day-" + (index + 1)}>Day {index + 1}</a>)}
               </nav>
-              <div className="day-scenes">{plan.days.map((day, index) => (
+              <div className="day-scenes">
+                <div className="itinerary-scroll-caption" aria-hidden="true">
+                  {plan.days.map((_, index) => <span key={index}>Day {String(index + 1).padStart(2, "0")} <b> / </b> {plan.input.to}</span>)}
+                </div>
+                {plan.days.map((day, index) => (
                 <DayScene key={index} day={day} index={index} photos={itineraryPhotos(plan, index, destinationPhoto)}
                   cost={day.estimatedCost === null ? undefined : money(day.estimatedCost, plan.input.currency)} />
               ))}</div>
