@@ -146,7 +146,7 @@
   --planner-muted: #dcebe0;
   --planner-border: #f4faf345;
   --planner-accent: #c1f5a5;
-  background: linear-gradient(#061d19ad, #061d19e8), url("/musafiri/valley-hero.webp") center top / cover fixed;
+  background: linear-gradient(#061d19ad, #061d19e8), url("/musafiri/itinerary-lake.webp") center center / cover fixed;
   color: var(--planner-ink);
 }
 .planner-top { padding-block: 12px; }

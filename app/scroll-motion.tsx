@@ -49,11 +49,23 @@ export function ScrollMotion() {
           }
         }
         let added = false;
-        for (const scene of document.querySelectorAll(".scene-reveal, .day-mosaic")) {
+        for (const scene of document.querySelectorAll(".scene-reveal, .day-mosaic, .itinerary-day")) {
           if (scenes.has(scene)) continue;
           added = true;
           const mosaic = scene.classList.contains("day-mosaic");
           const motion = gsap.context(() => {
+            if (scene.matches(".itinerary-day")) {
+              const content = [...scene.children];
+              gsap.fromTo(content, { opacity: .3, y: 18 }, {
+                opacity: 1, y: 0, ease: "none",
+                scrollTrigger: { trigger: scene, start: "top bottom", end: "top 72%", scrub: true },
+              });
+              gsap.to(scene, {
+                opacity: .2, ease: "none", immediateRender: false,
+                scrollTrigger: { trigger: scene, start: "bottom 28%", end: "bottom top", scrub: true },
+              });
+              return;
+            }
             gsap.fromTo(scene,
               mosaic ? { scale: 1.17, yPercent: -4 } : { autoAlpha: 0.2, y: 38 },
               {
