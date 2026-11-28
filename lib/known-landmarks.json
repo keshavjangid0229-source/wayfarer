@@ -92,5 +92,19 @@
     "url": "/landmarks/solang-valley.jpg",
     "creditUrl": "https://commons.wikimedia.org/wiki/File:Solang_Valley%2C_India.jpg",
     "attribution": "Vyacheslav Argenberg / CC BY 4.0 / resized and cropped"
+  },
+  {
+    "city": "nainital",
+    "name": "Naini Lake",
+    "url": "/landmarks/naini-lake.jpg",
+    "creditUrl": "https://commons.wikimedia.org/wiki/File:Nainital_Panorama_from_Naini_Lake.jpg",
+    "attribution": "Rishabh Tatiraju / CC BY-SA 3.0 / resized and cropped"
+  },
+  {
+    "city": "nainital",
+    "name": "Naina Devi Temple",
+    "url": "/landmarks/naina-devi-temple.jpg",
+    "creditUrl": "https://commons.wikimedia.org/wiki/File:Naina_Devi_Temple%2C_Nainital.jpg",
+    "attribution": "Ekabhishek / CC BY-SA 3.0 / resized and cropped"
   }
 ]

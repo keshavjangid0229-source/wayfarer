@@ -5,6 +5,7 @@ import Image from "next/image";
 import "./planner.css";
 import { DayScene } from "./day-scene";
 import { itineraryPhotos } from "./itinerary-photos";
+import { photoForDestination, type LandmarkPhoto } from "@/lib/landmark-photo";
 import { createClient, type Session } from "@supabase/supabase-js";
 import { Suspense, useCallback, useEffect, useState, type FormEvent } from "react";
 import { useSearchParams } from "next/navigation";
@@ -30,6 +31,7 @@ function Planner() {
   const tripStyle = ["Adventure", "Nature", "Photography", "Trekking", "Spiritual", "Weekend", "Family", "Luxury"].includes(style) ? style : "";
   const [session, setSession] = useState<Session | null>(null);
   const [plan, setPlan] = useState<GeneratedPlan | null>(null);
+  const [destinationImage, setDestinationImage] = useState<{ destination: string; photo: LandmarkPhoto }>();
   const [saved, setSaved] = useState<SavedTrip[]>([]);
   const [showSaved, setShowSaved] = useState(search.get("saved") === "1");
   const [busy, setBusy] = useState(Boolean(destination) && search.get("saved") !== "1");
@@ -114,6 +116,18 @@ function Planner() {
     };
   }, [destination, generate, query]);
 
+  useEffect(() => {
+    if (!plan || plan.days.every((_, index) => itineraryPhotos(plan, index).length)) return;
+    const controller = new AbortController();
+    const signal = AbortSignal.any([controller.signal, AbortSignal.timeout(4000)]);
+    void photoForDestination(plan.input.to, signal).then(photo => {
+      if (photo && !signal.aborted) setDestinationImage({ destination: plan.input.to, photo });
+    }).catch(() => {});
+    return () => controller.abort();
+  }, [plan]);
+
+  const destinationPhoto = destinationImage?.destination === plan?.input.to ? destinationImage?.photo : undefined;
+
   async function openSaved() {
     setNotice("");
     setShowSaved(true);
@@ -197,7 +211,7 @@ function Planner() {
     setNotice("");
     try {
       const { downloadItinerary } = await import("./itinerary-pdf");
-      await downloadItinerary(plan);
+      await downloadItinerary(plan, destinationPhoto);
     } catch {
       setNotice("Could not download the PDF. Please try again.");
     } finally { setPdfBusy(false); }
@@ -206,7 +220,7 @@ function Planner() {
   const editTrip = "/?" + new URLSearchParams(
     Object.entries({ to: destination, from: search.get("from") ?? "", start: date, days, budget, style: tripStyle, travelers: search.get("travelers") ?? "", currency: search.get("currency") ?? "" }).filter(([, value]) => value),
   ).toString() + "#trip-planner";
-  const cover = plan?.days.flatMap((_, index) => itineraryPhotos(plan, index))[0];
+  const cover = plan?.days.flatMap((_, index) => itineraryPhotos(plan, index, destinationPhoto))[0];
   const money = (amount: number, currency: string) =>
     new Intl.NumberFormat("en", { style: "currency", currency, maximumFractionDigits: 0 }).format(amount);
 
@@ -270,7 +284,7 @@ function Planner() {
                 {plan.days.map((_, index) => <a key={index} href={"#day-" + (index + 1)}>Day {index + 1}</a>)}
               </nav>
               <div className="day-scenes">{plan.days.map((day, index) => (
-                <DayScene key={index} day={day} index={index} photos={itineraryPhotos(plan, index)}
+                <DayScene key={index} day={day} index={index} photos={itineraryPhotos(plan, index, destinationPhoto)}
                   cost={day.estimatedCost === null ? undefined : money(day.estimatedCost, plan.input.currency)} />
               ))}</div>
               <h3>Places and restaurants</h3>

@@ -1,4 +1,5 @@
 import { jsPDF } from "jspdf";
+import type { LandmarkPhoto } from "@/lib/landmark-photo";
 import type { Plan } from "@/lib/trip";
 import { itineraryPhotos } from "./itinerary-photos";
 
@@ -41,8 +42,8 @@ async function pdfPhoto(url: string, width = 900, height = 1125, shape: "photo" 
   }
 }
 
-export async function downloadItinerary(plan: Plan) {
-  const galleries = plan.days.map((_, index) => itineraryPhotos(plan, index));
+export async function downloadItinerary(plan: Plan, destinationPhoto?: LandmarkPhoto) {
+  const galleries = plan.days.map((_, index) => itineraryPhotos(plan, index, destinationPhoto));
   const photos = await Promise.all(galleries.map(async gallery => {
     for (const photo of gallery) {
       const image = await pdfPhoto(photo.url);
@@ -145,7 +146,7 @@ export async function downloadItinerary(plan: Plan) {
     banner("MUSAFIRI TRAVELS  /  " + plan.input.to, "DAY-" + String(index + 1).padStart(2, "0"), photos[index]);
     y = 119;
     const highlight = photos[index]?.photo.name;
-    if (highlight) {
+    if (highlight && !highlight.endsWith("· destination view")) {
       pdf.setFont("helvetica", "bold").setFontSize(16).setTextColor(navy);
       const lines: string[] = pdf.splitTextToSize(highlight.normalize("NFKC"), 146);
       pdf.text(lines, left, y);

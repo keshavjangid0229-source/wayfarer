@@ -15,15 +15,16 @@ export type LandmarkPhoto = z.infer<typeof landmarkPhoto>;
 
 type WikiPage = { title: string; pageimage?: string; thumbnail?: { source: string } };
 
-async function wikiPages(params: Record<string, string>, signal: AbortSignal) {
+async function wikiPages(params: Record<string, string>, signal: AbortSignal, browser = false) {
   const endpoint = new URL("https://en.wikipedia.org/w/api.php");
   endpoint.search = new URLSearchParams({
     action: "query", format: "json", formatversion: "2", prop: "pageimages",
     piprop: "thumbnail|name", pithumbsize: "1280", pilicense: "free",
+    ...(browser ? { origin: "*" } : {}),
     ...params,
   }).toString();
   const response = await fetch(endpoint, {
-    headers: { "User-Agent": "WayfarerTravelPlanner/1.0 (landmark photo lookup)" },
+    headers: browser ? undefined : { "User-Agent": "WayfarerTravelPlanner/1.0 (landmark photo lookup)" },
     signal,
   });
   if (!response.ok) return;
@@ -84,5 +85,16 @@ export async function photoForLandmark(name: string, destination: string): Promi
     }
   } catch {
     // The itinerary is still useful without an available, matching photo.
+  }
+}
+
+export async function photoForDestination(destination: string, signal: AbortSignal) {
+  const [city, region] = destination.split(",").map(part => part.trim());
+  const titles = [...new Set([region ? city + ", " + region : city, city])].filter(title => title && !title.includes("|"));
+  const result = await wikiPages({ titles: titles.join("|") }, signal, true);
+  for (const title of titles) {
+    const page = result?.pages?.find(page => comparable(page.title) === comparable(title));
+    const photo = toPhoto(page, title);
+    if (photo) return { ...photo, name: title + " · destination view" };
   }
 }

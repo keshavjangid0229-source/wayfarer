@@ -140,3 +140,43 @@
 @media (max-width: 690px) {
   .itinerary-day:has(.itinerary-day-photos) { grid-template-columns: 1fr; }
 }
+
+.planner-dashboard {
+  --planner-ink: #f4faf3;
+  --planner-muted: #dcebe0;
+  --planner-border: #f4faf345;
+  --planner-accent: #c1f5a5;
+  background: linear-gradient(#061d19ad, #061d19e8), url("/musafiri/valley-hero.webp") center top / cover fixed;
+  color: var(--planner-ink);
+}
+.planner-top { padding-block: 12px; }
+.planner-dashboard .planner-top nav,
+.planner-dashboard .planner-result-head,
+.planner-dashboard .card,
+.planner-dashboard .signin,
+.planner-dashboard .itinerary-state,
+.planner-dashboard .itinerary-day {
+  background: #12332cc4;
+  border: 1px solid var(--planner-border);
+  border-radius: 20px;
+  backdrop-filter: blur(16px);
+}
+.planner-dashboard .planner-top nav, .planner-dashboard .planner-result-head { padding: 12px 16px; }
+.planner-dashboard .planner-result-head { margin-bottom: 14px; }
+.planner-dashboard .brand img { border-radius: 50%; }
+.planner-dashboard .itinerary-back, .planner-dashboard .itinerary-day :is(h4,dt) { color: var(--planner-accent); }
+.planner-dashboard .itinerary-photo-note, .planner-dashboard .tile p { color: var(--planner-muted); }
+.planner-dashboard .day-links a, .planner-dashboard .quiet, .planner-dashboard .primary {
+  color: var(--planner-ink);
+  border: 1px solid var(--planner-border);
+  background: #21463cc7;
+  backdrop-filter: blur(10px);
+}
+.planner-dashboard .primary { background: #426c39df; }
+.planner-dashboard :is(.quiet,.primary,.day-links a):hover { background: #45764d; color: white; }
+.planner-dashboard :is(.status,.demo) { color: #edf6ed; background: #12332c; }
+.planner-dashboard input { color: #192d29; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .planner-dashboard .day-links a { transition: transform 180ms ease, background-color 180ms ease; }
+  .planner-dashboard .day-links a:hover { transform: translateY(-2px); }
+}
