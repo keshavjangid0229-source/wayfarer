@@ -2,12 +2,14 @@ import Image from "next/image";
 import Link from "next/link";
 import { DestinationSearch } from "./plan/destination-search";
 import { ExploreDestinations } from "./explore-destinations";
-import { MusafiriScenery } from "./musafiri-scenery";
 import "./explore.css";
 
 export default function Home() {
   return (
     <main className="explore-home" id="home">
+      <div className="explore-background" aria-hidden="true">
+        <Image src="/musafiri/01-2200.webp" alt="" fill priority sizes="100vw" />
+      </div>
 <header className="explore-shell explore-header">
         <Link href="/" className="explore-brand">
           <Image src="/musafiri/logo.jpeg" width={40} height={40} alt="" priority />
@@ -54,7 +56,6 @@ export default function Home() {
           <button className="explore-primary"><span aria-hidden="true">⌕</span> Plan My Trip</button>
         </form>
         <ExploreDestinations />
-        <MusafiriScenery />
         <section className="explore-guide" id="packages">
           <h2>Packages</h2>
           <p>Start with a sample trip length and customize your itinerary in the planner.</p>
