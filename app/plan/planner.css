@@ -229,3 +229,22 @@
   }
   .itinerary-scroll-caption b { margin-inline: .4em; color: var(--planner-accent); }
 }
+
+.planner-dashboard .itinerary-place {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  background: radial-gradient(ellipse at top left, #b3ffd52c, transparent 68%), #10332ab0;
+  backdrop-filter: blur(18px) saturate(155%);
+  box-shadow: inset 0 1px #ffffff35, 0 8px 24px #06191345;
+  text-decoration: none;
+}
+.itinerary-place-heading { display: flex; justify-content: space-between; align-items: center; gap: 12px; overflow-wrap: anywhere; }
+.itinerary-map-arrow { display: grid; place-items: center; flex: 0 0 32px; height: 32px; border-radius: 50%; background: #cdffb52c; color: #d1ffc0; }
+.itinerary-map-label { color: var(--planner-accent); font-size: .8rem; font-weight: 700; }
+.planner-dashboard .itinerary-place:is(:hover, :focus-visible) { border-color: #aaf989; box-shadow: inset 0 1px #ffffff65, 0 12px 28px #06191370; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .itinerary-place, .itinerary-map-arrow { transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease; }
+  .itinerary-place:hover { transform: translateY(-4px); }
+  .itinerary-place:hover .itinerary-map-arrow { transform: translate(2px, -2px); }
+}

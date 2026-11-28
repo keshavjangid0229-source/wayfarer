@@ -309,7 +309,24 @@ function Planner() {
                   cost={day.estimatedCost === null ? undefined : money(day.estimatedCost, plan.input.currency)} />
               ))}</div>
               <h3>Places and restaurants</h3>
-              <div className="tiles">{plan.places.map(place => <article className="card tile" key={place.id}><strong>{place.name}</strong><p>{place.kind}{place.rating !== undefined ? " · " + place.rating + " ★" : ""}</p></article>)}</div>
+              <div className="tiles itinerary-places">
+                {plan.places.map(place => {
+                  const query = new URLSearchParams({ api: "1", query: place.name + ", " + plan.input.to });
+                  if (!plan.demo) query.set("query_place_id", place.id);
+                  return (
+                    <a className="card tile itinerary-place" key={place.id}
+                      href={"https://www.google.com/maps/search/?" + query}
+                      target="_blank" rel="noopener noreferrer" aria-label={place.name + " · Open in Google Maps"}>
+                      <div className="itinerary-place-heading">
+                        <strong>{place.name}</strong>
+                        <span className="itinerary-map-arrow" aria-hidden="true">↗</span>
+                      </div>
+                      <p>{place.kind}{place.rating !== undefined ? " · " + place.rating + " ★" : ""}</p>
+                      <span className="itinerary-map-label">Open in Maps</span>
+                    </a>
+                  );
+                })}
+              </div>
             </section>
           )}
           {notice && <p className="status" role="status">{notice}</p>}
