@@ -385,3 +385,21 @@
   .explore-package-photo { transition: none; }
   .explore-packages .explore-guide-card:hover .explore-package-photo { transform: none; }
 }
+
+.explore-form { scroll-margin-top: 20px; border-radius: 30px; }
+.explore-field > svg { flex: 0 0 20px; margin-top: 1px; color: var(--explore-lime); }
+.explore-form label { font-weight: 650; letter-spacing: .01em; }
+.explore-trip-details {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 2fr repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  padding: 10px 4px 0;
+  margin-top: 9px;
+  border-top: 1px solid var(--explore-edge);
+}
+.explore-trip-details label { display: grid; gap: 1px; font-size: .78rem; }
+.explore-trip-details input, .explore-trip-details select { width: 100%; }
+@media (max-width: 520px) {
+  .explore-trip-details { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}

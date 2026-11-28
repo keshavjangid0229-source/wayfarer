@@ -23,5 +23,9 @@ services:
         sync: false
       - key: NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY
         sync: false
+      - key: RESEND_API_KEY
+        sync: false
+      - key: ITINERARY_EMAIL_FROM
+        sync: false
       - key: ITINERARY_EMAIL_SECRET
         generateValue: true

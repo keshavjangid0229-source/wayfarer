@@ -4,9 +4,9 @@ import Link from "next/link";
 import Image from "next/image";
 import "./planner.css";
 import { DayScene } from "./day-scene";
-import { DestinationSearch } from "./destination-search";
+import { itineraryPhotos } from "./itinerary-photos";
 import { createClient, type Session } from "@supabase/supabase-js";
-import { Suspense, useEffect, useState, type FormEvent } from "react";
+import { Suspense, useCallback, useEffect, useState, type FormEvent } from "react";
 import { useSearchParams } from "next/navigation";
 import type { Plan } from "@/lib/trip";
 
@@ -24,15 +24,18 @@ function Planner() {
   const search = useSearchParams();
   const destination = search.get("to")?.trim().slice(0, 80) ?? "";
   const date = search.get("start") ?? "";
-  const days = Number(search.get("days"));
-  const budget = Number(search.get("budget"));
+  const days = search.get("days") || "3";
+  const budget = search.get("budget") || "20000";
   const style = search.get("style") ?? "";
   const tripStyle = ["Adventure", "Nature", "Photography", "Trekking", "Spiritual", "Weekend", "Family", "Luxury"].includes(style) ? style : "";
   const [session, setSession] = useState<Session | null>(null);
   const [plan, setPlan] = useState<GeneratedPlan | null>(null);
   const [saved, setSaved] = useState<SavedTrip[]>([]);
   const [showSaved, setShowSaved] = useState(search.get("saved") === "1");
-  const [busy, setBusy] = useState(false);
+  const [busy, setBusy] = useState(Boolean(destination) && search.get("saved") !== "1");
+  const [pdfBusy, setPdfBusy] = useState(false);
+  const [draftEmail, setDraftEmail] = useState("");
+  const query = search.toString();
   const [notice, setNotice] = useState("");
   const [tripError, setTripError] = useState("");
   const [showEmail, setShowEmail] = useState(false);
@@ -61,39 +64,55 @@ function Planner() {
     return () => cancelAnimationFrame(frame);
   }, [plan, showSaved]);
 
-  async function generate(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const fields = new FormData(event.currentTarget);
-    const destination = String(fields.get("to") ?? "").trim();
-    if (!destination) {
-      setTripError("Enter a destination in the To field, for example Manali or Jaipur.");
-      event.currentTarget.querySelector<HTMLInputElement>('input[name="to"]')?.focus();
-      return;
-    }
+  const generate = useCallback(async (signal?: AbortSignal) => {
+    const params = new URLSearchParams(query);
+    const input = {
+      to: params.get("to")?.trim().slice(0, 80) ?? "",
+      from: params.get("from") ?? "Delhi",
+      start: params.get("start") ?? "",
+      days: params.get("days") || "3",
+      budget: params.get("budget") || "20000",
+      currency: params.get("currency") || "INR",
+      travelers: params.get("travelers") || "2",
+    };
     setBusy(true);
     setShowEmail(false);
     setEmailNotice("");
     setTripError("");
     setNotice("");
     try {
-      const input = Object.fromEntries(fields);
+
       const response = await fetch("/api/plan", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(input),
-        signal: AbortSignal.timeout(45_000),
+        signal: signal ? AbortSignal.any([signal, AbortSignal.timeout(55_000)]) : AbortSignal.timeout(55_000),
       });
       const data = await response.json().catch(() => null);
       if (!response.ok) throw new Error(data?.error ?? "The planner is unavailable. Please try again.");
       if (!Array.isArray(data?.days)) throw new Error("The planner returned an incomplete itinerary. Please try again.");
+      if (signal?.aborted) return;
       setPlan(data);
       setShowSaved(false);
     } catch (error) {
+      if (signal?.aborted) return;
       setTripError(error instanceof Error && error.name === "TimeoutError"
         ? "The planner took too long to respond. Please try again."
         : error instanceof Error ? error.message : "Could not generate a trip.");
-    } finally { setBusy(false); }
-  }
+    } finally {
+      if (!signal?.aborted) setBusy(false);
+    }
+  }, [query, setBusy, setShowEmail, setEmailNotice, setTripError, setNotice, setPlan, setShowSaved]);
+
+  useEffect(() => {
+    if (!destination || new URLSearchParams(query).get("saved") === "1") return;
+    const controller = new AbortController();
+    const frame = requestAnimationFrame(() => { void generate(controller.signal); });
+    return () => {
+      cancelAnimationFrame(frame);
+      controller.abort();
+    };
+  }, [destination, generate, query]);
 
   async function openSaved() {
     setNotice("");
@@ -143,11 +162,14 @@ function Planner() {
 
   async function emailItinerary(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!plan?.emailTicket) {
-      setEmailNotice("Email delivery is unavailable for this itinerary. Try generating a new plan when email is configured.");
+    if (!plan) return;
+    const email = String(new FormData(event.currentTarget).get("email") ?? "").trim();
+    setDraftEmail("");
+    if (!plan.emailTicket) {
+      setDraftEmail(email);
+      setEmailNotice("Direct delivery is unavailable. You can open an email draft and attach the downloaded PDF.");
       return;
     }
-    const email = String(new FormData(event.currentTarget).get("email") ?? "").trim();
     setEmailBusy(true);
     setEmailNotice("");
     try {
@@ -162,12 +184,29 @@ function Planner() {
       setEmailNotice("Your itinerary was sent. Check your inbox.");
       setShowEmail(false);
     } catch (error) {
+      setDraftEmail(email);
       setEmailNotice(error instanceof Error ? error.message : "Could not send the itinerary.");
     } finally {
       setEmailBusy(false);
     }
   }
 
+  async function savePdf() {
+    if (!plan) return;
+    setPdfBusy(true);
+    setNotice("");
+    try {
+      const { downloadItinerary } = await import("./itinerary-pdf");
+      await downloadItinerary(plan);
+    } catch {
+      setNotice("Could not download the PDF. Please try again.");
+    } finally { setPdfBusy(false); }
+  }
+
+  const editTrip = "/?" + new URLSearchParams(
+    Object.entries({ to: destination, from: search.get("from") ?? "", start: date, days, budget, style: tripStyle, travelers: search.get("travelers") ?? "", currency: search.get("currency") ?? "" }).filter(([, value]) => value),
+  ).toString() + "#trip-planner";
+  const cover = plan?.days.flatMap((_, index) => itineraryPhotos(plan, index))[0];
   const money = (amount: number, currency: string) =>
     new Intl.NumberFormat("en", { style: "currency", currency, maximumFractionDigits: 0 }).format(amount);
 
@@ -175,44 +214,16 @@ function Planner() {
     <div className="planner-dashboard">
       <header className="planner-top">
         <nav className="wrap" aria-label="Main navigation">
-          <Link href="/" className="brand"><span aria-hidden="true">✦</span> Wayfarer</Link>
+          <Link href="/" className="brand"><Image src="/musafiri/logo.jpeg" width={36} height={36} alt="" /> Musafiri Travels</Link>
           <button className="quiet" onClick={openSaved}>My trips</button>
         </nav>
       </header>
       <main>
-        <section className="wrap planner-cover" aria-labelledby="planner-title">
-          <Image src="/trailer-days.jpg" alt="" fill priority sizes="(max-width: 760px) 100vw, 1120px" />
-          <div className="planner-cover-copy">
-            <h1 id="planner-title">Plan your trip.</h1>
-            <p>Find the best way to get there and see what each day could look like.</p>
-          </div>
-        </section>
-        <div className="wrap planner-workspace">
-          <form className="planner card" onSubmit={generate} aria-label="Trip details">
-            <fieldset className="planner-route">
-              <legend>Route</legend>
-              <div className="planner-route-fields">
-                <label>From<input name="from" defaultValue="Delhi" required maxLength={80} /></label>
-                <DestinationSearch key={destination} initialValue={destination} />
-              </div>
-            </fieldset>
-            <fieldset className="planner-preferences">
-              <legend>Trip details</legend>
-              {tripStyle && <p>Trip style: {tripStyle}</p>}
-              <div className="planner-detail-fields">
-                <label>Start date <span>(optional)</span><input name="start" type="date" defaultValue={/^\d{4}-\d{2}-\d{2}$/.test(date) ? date : ""} /></label>
-                <label>Days<input name="days" type="number" min="1" max="10" defaultValue={Number.isInteger(days) && days >= 1 && days <= 10 ? days : 3} required /></label>
-                <label>Travellers<input name="travelers" type="number" min="1" max="20" defaultValue="2" required /></label>
-                <label>Total budget<input name="budget" type="number" min="1" max="10000000" defaultValue={Number.isFinite(budget) && budget >= 1 && budget <= 10000000 ? budget : 20000} required /></label>
-                <label>Currency<select name="currency"><option>INR</option><option>USD</option><option>EUR</option><option>GBP</option></select></label>
-              </div>
-            </fieldset>
-            <div className="planner-submit">
-              {busy && <p className="status" role="status">Finding places and building your day-by-day itinerary…</p>}
-              {tripError && <p className="status" role="alert">{tripError}</p>}
-              <button className="primary" disabled={busy}>{busy ? "Planning…" : "Generate itinerary"}</button>
-            </div>
-          </form>
+        <div className="wrap itinerary-workspace">
+          <Link className="itinerary-back" href={editTrip}>← {destination ? "Edit trip details" : "Plan a trip"}</Link>
+          {busy && <p className="itinerary-state" role="status">Building your day-by-day itinerary…</p>}
+          {tripError && <div className="itinerary-state"><p role="alert">{tripError}</p><button className="primary" onClick={() => void generate()}>Try again</button></div>}
+          {!busy && !tripError && !plan && !showSaved && <p className="itinerary-state">Choose a destination on the landing page to start your itinerary.</p>}
 
           {showSaved ? (
             <section className="card results">
@@ -224,10 +235,11 @@ function Planner() {
           ) : plan && (
             <section className="results" id="trip-result" tabIndex={-1} aria-label="Trip itinerary">
               <div className="title planner-result-head">
-                <div><h2>{plan.input.from} to {plan.input.to}</h2><p>{plan.input.days} days · {plan.input.travelers} traveller(s) · {money(plan.input.budget, plan.input.currency)} group budget</p></div>
+                <h1>Your itinerary</h1>
                 <div className="itinerary-actions">
+                  <button className="primary" onClick={savePdf} disabled={pdfBusy}>{pdfBusy ? "Preparing PDF…" : "↓ Download PDF"}</button>
                   <button className="quiet" onClick={saveTrip}>Save trip</button>
-                  <button className="quiet" onClick={() => { setShowEmail(!showEmail); setEmailNotice(""); }} aria-expanded={showEmail}>Email itinerary</button>
+                  <button className="quiet" onClick={() => { setShowEmail(!showEmail); setEmailNotice(""); setDraftEmail(""); }} aria-expanded={showEmail}>Send to Email</button>
                 </div>
               </div>
               {showEmail && (
@@ -237,6 +249,18 @@ function Planner() {
                 </form>
               )}
               {emailNotice && <p className="status" role="status">{emailNotice}</p>}
+              {draftEmail && <a className="quiet" href={"mailto:" + encodeURIComponent(draftEmail) + "?subject=" + encodeURIComponent("Musafiri itinerary: " + plan.input.to) + "&body=" + encodeURIComponent("Here is my Musafiri Travels itinerary for " + plan.input.to + ". Please see the attached PDF.")}>Open email draft</a>}
+              <div className="itinerary-cover">
+                {cover && <Image src={cover.url} alt={cover.name} fill sizes="100vw" unoptimized />}
+                <div className="itinerary-cover-copy">
+                  <p className="itinerary-kicker">Musafiri Travels · Trip itinerary</p>
+                  <h2>{plan.input.to}</h2>
+                  <p>{plan.input.from} → {plan.input.to}</p>
+                  <p>{plan.input.days} days · {plan.input.travelers} traveller(s) · {money(plan.input.budget, plan.input.currency)} group budget</p>
+                  {plan.input.start && <p>Departure · {plan.input.start}</p>}
+                </div>
+                {cover && <a className="itinerary-cover-credit" href={cover.creditUrl} target="_blank" rel="noreferrer">{cover.name} photo</a>}
+              </div>
               {plan.suggested && <p className="demo">Suggested itinerary from local places. AI planning was unavailable.</p>}
               {plan.demo && <p className="demo">Sample itinerary · Delhi to Manali</p>}
               <h3>Getting there</h3>
@@ -246,7 +270,7 @@ function Planner() {
                 {plan.days.map((_, index) => <a key={index} href={"#day-" + (index + 1)}>Day {index + 1}</a>)}
               </nav>
               <div className="day-scenes">{plan.days.map((day, index) => (
-                <DayScene key={index} day={day} index={index} sample={plan.demo} destination={plan.input.to} photo={plan.dayPhotos?.[index]} additionalPhotos={plan.dayGalleries?.[index]}
+                <DayScene key={index} day={day} index={index} photos={itineraryPhotos(plan, index)}
                   cost={day.estimatedCost === null ? undefined : money(day.estimatedCost, plan.input.currency)} />
               ))}</div>
               <h3>Places and restaurants</h3>

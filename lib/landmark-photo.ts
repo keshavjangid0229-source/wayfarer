@@ -7,6 +7,7 @@ export const landmarkPhoto = z.object({
     z.string().regex(/^\/landmarks\/[a-z0-9-]+\.jpg$/),
     z.url({ protocol: /^https$/, hostname: /^(?:upload|thumb)\.wikimedia\.org$/ }).max(1200),
   ]),
+  attribution: z.string().max(300).optional(),
   creditUrl: z.url({ protocol: /^https$/, hostname: /^commons\.wikimedia\.org$/ }).max(1200),
 });
 
@@ -56,7 +57,7 @@ export function knownPhotosForDay(activities: string, destination: string) {
 
 export async function photoForLandmark(name: string, destination: string): Promise<LandmarkPhoto | undefined> {
   const local = knownPhotosForDay(name, destination)[0];
-  if (local) return { name, url: local.url, creditUrl: local.creditUrl };
+  if (local) return { ...local, name };
   const plainName = name.replace(/^The /i, "").replace(/\s*\([^()]*\)\s*$/, "").trim();
   const city = destination.split(",")[0].trim();
   const titles = [...new Set([plainName + ", " + city, name, plainName])].filter(title => !title.includes("|"));

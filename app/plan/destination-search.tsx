@@ -52,7 +52,7 @@ export function DestinationSearch({ label = "To", initialValue = "", placeholder
   return (
     <div className="destination-search">
       <label htmlFor="destination">{label}</label>
-      <input id="destination" name="to" placeholder={placeholder} required={required} maxLength={80}
+      <input id="destination" name="to" placeholder={placeholder} required={required} minLength={2} maxLength={80}
         role="combobox" aria-required="true" aria-autocomplete="list" aria-expanded={expanded}
         aria-controls="destination-results" aria-activedescendant={expanded && active >= 0 ? "destination-" + active : undefined}
         autoComplete="off" value={value} onFocus={() => setFocused(true)} onBlur={() => setFocused(false)}

@@ -64,5 +64,33 @@
     "name": "Batasia Loop",
     "url": "/landmarks/batasia-loop.jpg",
     "creditUrl": "https://commons.wikimedia.org/wiki/File:Batasia_Loop_War_Memorial_with_Kanchanjunga.jpg"
+  },
+  {
+    "city": "manali",
+    "name": "Hadimba Devi Temple",
+    "url": "/landmarks/hadimba-devi-temple.jpg",
+    "creditUrl": "https://commons.wikimedia.org/wiki/File:HadimbaTempleManali.JPG",
+    "attribution": "Iramuthusamy / CC BY-SA 3.0 / resized and cropped"
+  },
+  {
+    "city": "manali",
+    "name": "Jogini Falls",
+    "url": "/landmarks/jogini-falls.jpg",
+    "creditUrl": "https://commons.wikimedia.org/wiki/File:JoginiWaterFallsManali.jpg",
+    "attribution": "The.sgr / CC BY-SA 4.0 / resized and cropped"
+  },
+  {
+    "city": "manali",
+    "name": "Old Manali",
+    "url": "/landmarks/old-manali.jpg",
+    "creditUrl": "https://commons.wikimedia.org/wiki/File:Old_Manali.jpg",
+    "attribution": "Chennai Passangai / CC BY-SA 4.0 / resized and cropped"
+  },
+  {
+    "city": "manali",
+    "name": "Solang Valley",
+    "url": "/landmarks/solang-valley.jpg",
+    "creditUrl": "https://commons.wikimedia.org/wiki/File:Solang_Valley%2C_India.jpg",
+    "attribution": "Vyacheslav Argenberg / CC BY 4.0 / resized and cropped"
   }
 ]

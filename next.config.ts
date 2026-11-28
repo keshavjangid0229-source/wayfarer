@@ -12,7 +12,7 @@ const nextConfig: NextConfig = {
         "script-src 'self' 'unsafe-inline'",
         "style-src 'self' 'unsafe-inline'",
         "img-src 'self' data: https://upload.wikimedia.org https://thumb.wikimedia.org",
-        "connect-src 'self' https://*.supabase.co",
+        "connect-src 'self' https://*.supabase.co https://upload.wikimedia.org https://thumb.wikimedia.org",
         "form-action 'self'",
       ] : []),
     ].join("; ");

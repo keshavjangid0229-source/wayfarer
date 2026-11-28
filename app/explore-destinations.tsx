@@ -71,7 +71,7 @@ export function ExploreDestinations() {
         <div className="explore-cards" aria-describedby="photo-note">
           {shown.map(place => (
             <article className="explore-card" key={place.name}>
-              <Link href={"/plan?to=" + encodeURIComponent(place.name + ", " + place.region)}>
+              <Link href={"/?to=" + encodeURIComponent(place.name + ", " + place.region) + "#trip-planner"}>
                 <Image src={"/musafiri/" + place.photo + "-720.webp"} alt="" fill sizes="(max-width: 640px) 68vw, (max-width: 950px) 32vw, 20vw" />
                 <span><strong>⌖ {place.name}</strong><small>{place.region}</small></span>
               </Link>
