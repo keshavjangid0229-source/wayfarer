@@ -2,7 +2,7 @@ import { jsPDF } from "jspdf";
 import type { Plan } from "@/lib/trip";
 import { itineraryPhotos } from "./itinerary-photos";
 
-async function pdfPhoto(url: string, width = 900, height = 1125, round = false) {
+async function pdfPhoto(url: string, width = 900, height = 1125, shape: "photo" | "circle" | "postcard" = "photo") {
   try {
     const response = await fetch(url, { signal: AbortSignal.timeout(5000) });
     if (!response.ok) return;
@@ -13,8 +13,20 @@ async function pdfPhoto(url: string, width = 900, height = 1125, round = false) 
       canvas.height = height;
       const context = canvas.getContext("2d");
       if (!context) return;
-      const scale = Math.max(canvas.width / bitmap.width, canvas.height / bitmap.height);
-      if (round) {
+      const postcard = shape === "postcard";
+      const inset = postcard ? width * .11 : 0;
+      const scale = Math.max((width - inset * 2) / bitmap.width, (height - inset * 2) / bitmap.height);
+      if (postcard) {
+        context.translate(width / 2, height / 2);
+        context.rotate(Math.PI / 20);
+        context.translate(-width / 2, -height / 2);
+        context.fillStyle = "#f3eee4";
+        context.fillRect(inset - 12, inset - 12, width - inset * 2 + 24, height - inset * 2 + 24);
+        context.beginPath();
+        context.rect(inset, inset, width - inset * 2, height - inset * 2);
+        context.clip();
+      }
+      if (shape === "circle") {
         context.beginPath();
         context.arc(width / 2, height / 2, Math.min(width, height) / 2, 0, Math.PI * 2);
         context.clip();
@@ -22,7 +34,7 @@ async function pdfPhoto(url: string, width = 900, height = 1125, round = false) 
       const drawWidth = bitmap.width * scale;
       const drawHeight = bitmap.height * scale;
       context.drawImage(bitmap, (width - drawWidth) / 2, (height - drawHeight) / 2, drawWidth, drawHeight);
-      return round ? canvas.toDataURL("image/png") : canvas.toDataURL("image/jpeg", .85);
+      return shape === "photo" ? canvas.toDataURL("image/jpeg", .85) : canvas.toDataURL("image/png");
     } finally { bitmap.close(); }
   } catch {
     // If the photo server is unavailable, retain the full itinerary text.
@@ -34,7 +46,7 @@ export async function downloadItinerary(plan: Plan) {
   const photos = await Promise.all(galleries.map(async gallery => {
     for (const photo of gallery) {
       const image = await pdfPhoto(photo.url);
-      if (image) return { image, photo };
+      if (image) return { image, photo, postcard: await pdfPhoto(photo.url, 230, 300, "postcard") };
     }
   }));
   const pdf = new jsPDF({ format: [210, 262.5], putOnlyUsedFonts: true });
@@ -44,7 +56,7 @@ export async function downloadItinerary(plan: Plan) {
   const coverPhotos = [...new Map(galleries.flat().map(photo => [photo.url, photo])).values()].slice(0, 3);
   const [logo, ...portraits] = await Promise.all([
     pdfPhoto("/musafiri/logo.jpeg", 240, 240),
-    ...coverPhotos.map(photo => pdfPhoto(photo.url, 360, 360, true)),
+    ...coverPhotos.map(photo => pdfPhoto(photo.url, 360, 360, "circle")),
   ]);
 
   const navy = "#102b4e";
@@ -57,20 +69,20 @@ export async function downloadItinerary(plan: Plan) {
     pdf.setFillColor(navy).rect(0, 0, width, 262.5, "F");
     if (featured) pdf.addImage(featured.image, "JPEG", 0, 0, width, 262.5);
     pdf.setFillColor("#ffffff").rect(23, 25, 164, 211, "F");
-    drawLogo(162, 30);
+    drawLogo(177, 6);
     if (featured) {
-      pdf.setFillColor("#d9dfe2").rect(16, 30, 48, 52, "F");
-      pdf.setFillColor("#ffffff").rect(14, 28, 48, 52, "F");
-      pdf.addImage(featured.image, "JPEG", 17, 31, 42, 46);
-      pdf.setFillColor("#a32935").circle(39, 29, 2.3, "F");
+      if (featured.postcard) {
+        pdf.addImage(featured.postcard, "PNG", 12, 25, 68, 82);
+        pdf.setFillColor("#a9aeb0").ellipse(43, 27, 2.8, 2.2, "F");
+      }
       pdf.setFont("helvetica", "normal").setFontSize(7).setTextColor(navy);
       pdf.textWithLink(featured.photo.attribution ?? "Photo source and licence", left, 231, { url: featured.photo.creditUrl });
     }
-    const titleX = featured ? 70 : left;
+    const titleX = featured ? 90 : left;
     pdf.setTextColor(navy).setFont("helvetica", "bold").setFontSize(9);
-    pdf.text(pdf.splitTextToSize(kicker.normalize("NFKC"), 151 - titleX), titleX, 46);
-    pdf.setFontSize(title.startsWith("DAY") ? 41 : 27);
-    pdf.text(pdf.splitTextToSize(title, 153 - titleX), titleX, 70);
+    pdf.text(pdf.splitTextToSize(kicker.normalize("NFKC"), 178 - titleX), titleX, 46);
+    pdf.setFontSize(title.startsWith("DAY") ? 47 : 27);
+    pdf.text(pdf.splitTextToSize(title, 178 - titleX), titleX, 70);
   }
 
   let y = 96;
@@ -82,7 +94,8 @@ export async function downloadItinerary(plan: Plan) {
       banner("MUSAFIRI TRAVELS", "Continued");
       y = 96;
     }
-    pdf.setFont("helvetica", "bold").setTextColor("#22604c").text(label, left, y);
+    pdf.setFillColor(navy).circle(left, y - 1.2, 0.85, "F");
+    pdf.setFont("helvetica", "bold").setTextColor(navy).text(label, left + 4, y);
     y += 7;
     pdf.setFont("helvetica", "normal").setTextColor("#1d2b27").text(lines, left, y, { lineHeightFactor: 1.32 });
     y += lines.length * 5.2 + 9;
@@ -129,35 +142,40 @@ export async function downloadItinerary(plan: Plan) {
 
   plan.days.forEach((day, index) => {
     pdf.addPage();
-    banner("MUSAFIRI TRAVELS  /  " + plan.input.to, "DAY " + String(index + 1).padStart(2, "0"), photos[index]);
-    y = 96;
+    banner("MUSAFIRI TRAVELS  /  " + plan.input.to, "DAY-" + String(index + 1).padStart(2, "0"), photos[index]);
+    y = 119;
+    const highlight = photos[index]?.photo.name;
+    if (highlight) {
+      pdf.setFont("helvetica", "bold").setFontSize(16).setTextColor(navy);
+      const lines: string[] = pdf.splitTextToSize(highlight.normalize("NFKC"), 146);
+      pdf.text(lines, left, y);
+      y += lines.length * 7 + 4;
+    }
     write("Morning", day.morning);
     write("Afternoon", day.afternoon);
     write("Evening", day.evening);
     if (day.estimatedCost !== null) write("Estimated local cost", plan.input.currency + " " + day.estimatedCost);
   });
   pdf.addPage();
-  banner("MUSAFIRI TRAVELS", "Things to Carry", cover);
-  const essentials = [
-    ["Daypack", "For water, snacks and daily essentials"],
-    ["Rain layer", "A light waterproof jacket"],
-    ["Walking shoes", "Comfortable shoes with good grip"],
-    ["Sun care", "Sunscreen and lip balm"],
-    ["Photo ID", "Keep it handy for travel and check-in"],
-    ["Personal medicine", "Pack what you regularly need"],
-    ["Power bank", "Bring a charging cable too"],
-    ["Warm layers", "Adjust for the destination and season"],
-    ["Water bottle", "Choose a reusable bottle"],
-  ];
-  essentials.forEach(([name, note], index) => {
-    const x = 31 + index % 3 * 51;
-    const top = 95 + Math.floor(index / 3) * 41;
-    pdf.setFillColor("#edf2f6").roundedRect(x, top, 46, 35, 2, 2, "F");
-    pdf.setFont("helvetica", "bold").setFontSize(10).setTextColor(navy);
-    pdf.text(pdf.splitTextToSize(name, 38), x + 4, top + 9);
-    pdf.setFont("helvetica", "normal").setFontSize(8);
-    pdf.text(pdf.splitTextToSize(note, 38), x + 4, top + 18);
+  pdf.setFillColor(navy).rect(0, 0, width, 262.5, "F");
+  if (cover) pdf.addImage(cover.image, "JPEG", 0, 0, width, 262.5);
+  pdf.setFillColor("#ffffff").rect(21, 21, 168, 222, "F");
+  drawLogo(164, 24);
+  pdf.setFont("helvetica", "bold").setFontSize(16).setTextColor(navy);
+  pdf.text("THINGS TO CARRY", 30, 39);
+  const essentials = ["Backpack", "Raincoat", "Trekking shoes", "Sunscreen and lip balm", "Photo ID", "Personal medicines", "Power bank", "Warm jacket", "Reusable water bottle"];
+  const illustrations = await Promise.all(essentials.map((_, index) => pdfPhoto("/musafiri/carry-" + index + ".png", 145, 145)));
+  essentials.forEach((name, index) => {
+    const x = 49 + index % 3 * 56;
+    const top = 48 + Math.floor(index / 3) * 57;
+    const illustration = illustrations[index];
+    if (illustration) pdf.addImage(illustration, "JPEG", x - 18, top, 36, 36);
+    pdf.setFont("helvetica", "normal").setFontSize(10).setTextColor(navy);
+    pdf.text(pdf.splitTextToSize(name, 47), x, top + 42, { align: "center" });
   });
+  if (cover) {
+    pdf.setFontSize(7).textWithLink(cover.photo.attribution ?? "Photo source and licence", left, 232, { url: cover.photo.creditUrl });
+  }
 
   const pageCount = pdf.getNumberOfPages();
   for (let page = 2; page <= pageCount; page++) {
