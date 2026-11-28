@@ -1,13 +1,17 @@
 .planner-dashboard {
   --planner-ink: #192d29;
   --planner-muted: #526963;
-  --planner-border: #dce6e1;
+  --planner-border: #c9d9d1;
+  --planner-canvas: #cadcd4;
+  --planner-surface: #edf4ee;
+  --planner-input: #f4f8f3;
   --planner-accent: #164f43;
-  background: #f2f6f3;
+  background: radial-gradient(ellipse at 12% 0%, #e9f0df 0%, transparent 48rem),
+    linear-gradient(155deg, #dce9df 0%, var(--planner-canvas) 55%, #dbe7dd 100%);
   color: var(--planner-ink);
   min-height: 100svh;
 }
-.planner-top { background: #f2f6f3; }
+.planner-top { background: transparent; }
 .planner-top nav { height: 72px; }
 .planner-top .brand { display: inline-flex; align-items: center; gap: .35rem; }
 .planner-dashboard .quiet {
@@ -18,8 +22,10 @@
   border-radius: 999px;
   padding-inline: 1rem;
   color: var(--planner-accent);
+  background: var(--planner-input);
 }
-.planner-dashboard .quiet:hover { background: #edf5ef; }
+.planner-dashboard .quiet:hover { background: #dfece2; }
+.planner-dashboard .card { background: var(--planner-surface); }
 .planner-cover {
   position: relative;
   isolation: isolate;
@@ -67,7 +73,7 @@
   padding-inline: 12px;
   border-color: var(--planner-border);
   border-radius: 10px;
-  background-color: #f7faf8;
+  background-color: var(--planner-input);
 }
 .planner-dashboard .planner-submit {
   display: flex;
@@ -85,8 +91,8 @@
 .planner-result-head h2 { font-size: clamp(1.9rem, 5vw, 3.6rem); font-weight: 750; letter-spacing: -.06em; overflow-wrap: anywhere; }
 .planner-dashboard .results h3 { margin-top: 30px; font-size: 1.25rem; letter-spacing: -.018em; }
 .planner-dashboard .tile { border: 1px solid var(--planner-border); padding: 18px 20px; }
-.planner-dashboard .destination-results { z-index: 5; }
-.planner-dashboard .signin { padding: 14px; border: 1px solid var(--planner-border); border-radius: 12px; background: #fff; }
+.planner-dashboard .destination-results { z-index: 5; background: var(--planner-input); }
+.planner-dashboard .signin { padding: 14px; border: 1px solid var(--planner-border); border-radius: 12px; background: var(--planner-surface); }
 @media (max-width: 700px) {
   .planner-cover { min-height: 320px; }
   .planner-workspace { margin-top: -47px; }
