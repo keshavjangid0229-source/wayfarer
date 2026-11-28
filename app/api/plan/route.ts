@@ -120,6 +120,7 @@ export async function POST(request: Request) {
       if (candidate.days.length !== input.days) throw new Error("Wrong number of days");
       generated = candidate;
     } catch {
+      console.warn("wayfarer.plan.ai_fallback");
       suggested = true;
       const attractions = places.filter(place => place.kind === "Attraction");
       const restaurants = places.filter(place => place.kind === "Restaurant");
@@ -161,6 +162,7 @@ export async function POST(request: Request) {
     const dayPhotos = dayGalleries.map(photos => photos[0] ?? null);
     return planResponse({ ...generated, input, places, transport, dayPhotos, dayGalleries, suggested, budgetSummary: budgetSummary(input, generated.days), demo: false } satisfies Plan);
   } catch (error) {
+    console.warn("wayfarer.plan.provider_failed", { timeout: error instanceof Error && error.name === "TimeoutError" });
     if (error instanceof Error && error.name === "TimeoutError") {
       return Response.json({ error: "The travel service took too long. Please try again." }, { status: 504 });
     }

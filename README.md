@@ -23,3 +23,9 @@ Deploy the Next.js app to a backend service with Google and Gemini keys plus the
 Guests can generate itineraries without an account. In production, each backend process limits generation to five per client per minute and 30 total requests per minute. Configure shared rate limiting and provider quotas for multi-instance use. Guest trips are saved in the current browser.
 
 To deliver itinerary email, configure RESEND_API_KEY, ITINERARY_EMAIL_FROM (a verified sender), and ITINERARY_EMAIL_SECRET (a random server-only secret of at least 32 characters) on the backend. The email route only accepts an itinerary signed by the plan API and limits requests per client and recipient.
+
+## Firebase App Hosting backend
+
+Use a Blaze-enabled Firebase project and Firebase App Hosting with the Next.js source at the repository root. The App Hosting YAML references runtime credentials in Cloud Secret Manager and initially keeps one instance maximum. Configure the Supabase URL and publishable key in the Firebase backend environment. Optional mail credentials can be added there as runtime secrets once a verified sender exists. Leave WAYFARER_BACKEND_URL unset on Firebase. Keep production API calls on the web origin through the Next.js rewrites.
+
+Deploy Firebase first and verify the API routes over HTTPS, including guest generation, unauthenticated storage rejection, and destination lookup. Set WAYFARER_BACKEND_URL on the frontend to the verified Firebase origin, redeploy the frontend, and repeat the tests through the public website. Retire the old Vercel backend after the cutover is verified.

@@ -34,8 +34,9 @@ export async function POST(request: Request) {
       signal: AbortSignal.timeout(10_000),
     });
     if (response.ok) return Response.json({ sent: true });
+    console.warn("wayfarer.email.provider_failed", { status: response.status });
   } catch {
-    // Report delivery failures without exposing provider details.
+    console.warn("wayfarer.email.provider_unavailable");
   }
   return Response.json({ error: "Could not send the itinerary. Please try again later." }, { status: 502 });
 }
