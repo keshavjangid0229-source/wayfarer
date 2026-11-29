@@ -15,3 +15,7 @@ Export trips of different lengths. Check that each generated day receives its ow
 ## Escape dismisses pending destination suggestions
 
 Type three letters, immediately press Escape and wait for the search response. The list should stay closed and the input should retain the typed text. [Original change](https://github.com/keshavjangid0229-source/wayfarer/commit/284fed14c42d2cfec20e2208ccfe64d060745677)
+
+## Trip style reaches itinerary generation
+
+Select Photography and submit the form. Inspect the plan request and confirm that its style is Photography. [Original change](https://github.com/keshavjangid0229-source/wayfarer/commit/e7b04750a35d98eb9b75633311840568d406b063)
