@@ -34,6 +34,10 @@ async function pdfPhoto(url: string, width = 900, height = 1125, shape: "photo" 
       }
       const drawWidth = bitmap.width * scale;
       const drawHeight = bitmap.height * scale;
+      if (shape === "photo") {
+        context.fillStyle = "#ffffff";
+        context.fillRect(0, 0, width, height);
+      }
       context.drawImage(bitmap, (width - drawWidth) / 2, (height - drawHeight) / 2, drawWidth, drawHeight);
       return shape === "photo" ? canvas.toDataURL("image/jpeg", .85) : canvas.toDataURL("image/png");
     } finally { bitmap.close(); }

@@ -9,6 +9,7 @@ import { photoForDestination, type LandmarkPhoto } from "@/lib/landmark-photo";
 import { createClient, type Session } from "@supabase/supabase-js";
 import { Suspense, useCallback, useEffect, useState, type FormEvent } from "react";
 import { useSearchParams } from "next/navigation";
+import { tripStyles } from "@/lib/trip-styles";
 import type { Plan } from "@/lib/trip";
 
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -35,7 +36,7 @@ function Planner() {
   const days = search.get("days") || "3";
   const budget = search.get("budget") || "20000";
   const style = search.get("style") ?? "";
-  const tripStyle = ["Adventure", "Nature", "Photography", "Trekking", "Spiritual", "Weekend", "Family", "Luxury"].includes(style) ? style : "";
+  const tripStyle = tripStyles.find(option => option === style) ?? "";
   const [session, setSession] = useState<Session | null>(null);
   const [plan, setPlan] = useState<GeneratedPlan | null>(null);
   const [destinationImage, setDestinationImage] = useState<{ destination: string; photo: LandmarkPhoto }>();
@@ -82,6 +83,7 @@ function Planner() {
       days: params.get("days") || "3",
       budget: params.get("budget") || "20000",
       currency: params.get("currency") || "INR",
+      style: tripStyle || undefined,
       travelers: params.get("travelers") || "2",
     };
     setBusy(true);
@@ -111,7 +113,7 @@ function Planner() {
     } finally {
       if (!signal?.aborted) setBusy(false);
     }
-  }, [query, setBusy, setShowEmail, setEmailNotice, setTripError, setNotice, setPlan, setShowSaved]);
+  }, [query, tripStyle, setBusy, setShowEmail, setEmailNotice, setTripError, setNotice, setPlan, setShowSaved]);
 
   useEffect(() => {
     if (!destination || new URLSearchParams(query).get("saved") === "1") return;

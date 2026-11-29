@@ -1,3 +1,4 @@
+import { tripStyles } from "./trip-styles";
 import { z } from "zod";
 import type { LandmarkPhoto } from "./landmark-photo";
 
@@ -6,6 +7,7 @@ const numericInput = z.union([z.number(), z.string().trim().regex(/^\d+(?:\.\d+)
 export const tripInput = z.object({
   from: z.string().trim().min(2).max(80),
   to: z.string().trim().min(2).max(80),
+  style: z.enum(tripStyles).optional(),
   start: z.union([z.literal(""), z.iso.date()]),
   days: numericInput.pipe(z.number().int().min(1).max(10)),
   budget: numericInput.pipe(z.number().positive().max(10000000)),
