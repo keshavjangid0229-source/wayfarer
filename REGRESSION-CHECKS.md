@@ -7,3 +7,7 @@ Export the packing list and inspect the space around a transparent illustration.
 ## PDF day headings and activity spacing
 
 Export a multi-day itinerary. Compare successive day pages for consistent heading size and spacing between activities. [Original change](https://github.com/keshavjangid0229-source/wayfarer/commit/ba9af0c28522eb32bd24eca8a69ebb732d1196ed)
+
+## PDF day layouts follow the brochure design
+
+Export trips of different lengths. Check that each generated day receives its own numbered day layout. [Original change](https://github.com/keshavjangid0229-source/wayfarer/commit/6154e3ac975808325310eb8cbc2bb0be9466c976)
