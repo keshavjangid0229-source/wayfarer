@@ -27,3 +27,7 @@ Open the landing page in two tabs. Favorite a destination in one tab and check t
 ## Landing controls stay aligned on laptop screens
 
 At laptop width, inspect the destination, date and budget fields alongside the submit button for consistent alignment. [Original change](https://github.com/keshavjangid0229-source/wayfarer/commit/03bb0760b575a2620eb5dba8cbe7fe9b08ae8bf5)
+
+## Failed landmark thumbnails recover
+
+Open an itinerary with a landmark photo and make its primary image unavailable. Check that the photo component attempts its fallback. [Original change](https://github.com/keshavjangid0229-source/wayfarer/commit/27b138a790f5d8f2353cd8c4ffba6617aa143ab9)
