@@ -34,6 +34,12 @@ export function DestinationSearch({ label = "To", initialValue = "", placeholder
 
   const expanded = focused && suggestions.length > 0;
   function onKeyDown(event: KeyboardEvent<HTMLInputElement>) {
+    if (event.key === "Escape") {
+      setSearch("");
+      setSuggestions([]);
+      setActive(-1);
+      return;
+    }
     if (!expanded) return;
     if (event.key === "ArrowDown" || event.key === "ArrowUp") {
       event.preventDefault();
@@ -43,9 +49,6 @@ export function DestinationSearch({ label = "To", initialValue = "", placeholder
     } else if (event.key === "Enter" && active >= 0) {
       event.preventDefault();
       choose(suggestions[active]);
-    } else if (event.key === "Escape") {
-      setSuggestions([]);
-      setActive(-1);
     }
   }
 
@@ -53,7 +56,7 @@ export function DestinationSearch({ label = "To", initialValue = "", placeholder
     <div className="destination-search">
       <label htmlFor="destination">{label}</label>
       <input id="destination" name="to" placeholder={placeholder} required={required} minLength={2} maxLength={80}
-        role="combobox" aria-required="true" aria-autocomplete="list" aria-expanded={expanded}
+        role="combobox" aria-required={required} aria-autocomplete="list" aria-expanded={expanded}
         aria-controls="destination-results" aria-activedescendant={expanded && active >= 0 ? "destination-" + active : undefined}
         autoComplete="off" value={value} onFocus={() => setFocused(true)} onBlur={() => setFocused(false)}
         onChange={event => {
