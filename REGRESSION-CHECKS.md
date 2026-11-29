@@ -31,3 +31,7 @@ At laptop width, inspect the destination, date and budget fields alongside the s
 ## Failed landmark thumbnails recover
 
 Open an itinerary with a landmark photo and make its primary image unavailable. Check that the photo component attempts its fallback. [Original change](https://github.com/keshavjangid0229-source/wayfarer/commit/27b138a790f5d8f2353cd8c4ffba6617aa143ab9)
+
+## The valley hero uses the sharper source image
+
+Open the landing page at desktop width and inspect the valley hero asset at its natural resolution. [Original change](https://github.com/keshavjangid0229-source/wayfarer/commit/db5578bf0428720be65058c024ec8413fd352ad3)
