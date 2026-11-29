@@ -19,3 +19,7 @@ Type three letters, immediately press Escape and wait for the search response. T
 ## Trip style reaches itinerary generation
 
 Select Photography and submit the form. Inspect the plan request and confirm that its style is Photography. [Original change](https://github.com/keshavjangid0229-source/wayfarer/commit/e7b04750a35d98eb9b75633311840568d406b063)
+
+## Favorite destinations stay in sync
+
+Open the landing page in two tabs. Favorite a destination in one tab and check the heart in the other. [Original change](https://github.com/keshavjangid0229-source/wayfarer/commit/73a4c198160d928eba610bdfd25fa4945d7eb720)
