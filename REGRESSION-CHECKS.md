@@ -11,3 +11,7 @@ Export a multi-day itinerary. Compare successive day pages for consistent headin
 ## PDF day layouts follow the brochure design
 
 Export trips of different lengths. Check that each generated day receives its own numbered day layout. [Original change](https://github.com/keshavjangid0229-source/wayfarer/commit/6154e3ac975808325310eb8cbc2bb0be9466c976)
+
+## Escape dismisses pending destination suggestions
+
+Type three letters, immediately press Escape and wait for the search response. The list should stay closed and the input should retain the typed text. [Original change](https://github.com/keshavjangid0229-source/wayfarer/commit/284fed14c42d2cfec20e2208ccfe64d060745677)
