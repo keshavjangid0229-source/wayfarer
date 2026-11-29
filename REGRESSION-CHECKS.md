@@ -23,3 +23,7 @@ Select Photography and submit the form. Inspect the plan request and confirm tha
 ## Favorite destinations stay in sync
 
 Open the landing page in two tabs. Favorite a destination in one tab and check the heart in the other. [Original change](https://github.com/keshavjangid0229-source/wayfarer/commit/73a4c198160d928eba610bdfd25fa4945d7eb720)
+
+## Landing controls stay aligned on laptop screens
+
+At laptop width, inspect the destination, date and budget fields alongside the submit button for consistent alignment. [Original change](https://github.com/keshavjangid0229-source/wayfarer/commit/03bb0760b575a2620eb5dba8cbe7fe9b08ae8bf5)
