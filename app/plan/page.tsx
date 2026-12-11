@@ -7,7 +7,7 @@ import { DayScene } from "./day-scene";
 import { itineraryPhotos } from "./itinerary-photos";
 import { photoForDestination, type LandmarkPhoto } from "@/lib/landmark-photo";
 import { createClient, type Session } from "@supabase/supabase-js";
-import { Suspense, useCallback, useEffect, useState, type FormEvent } from "react";
+import { Suspense, useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import { useSearchParams } from "next/navigation";
 import { tripStyles } from "@/lib/trip-styles";
 import type { Plan } from "@/lib/trip";
@@ -38,6 +38,7 @@ function Planner() {
   const style = search.get("style") ?? "";
   const tripStyle = tripStyles.find(option => option === style) ?? "";
   const [session, setSession] = useState<Session | null>(null);
+  const scenesRef = useRef<HTMLDivElement>(null);
   const [plan, setPlan] = useState<GeneratedPlan | null>(null);
   const [destinationImage, setDestinationImage] = useState<{ destination: string; photo: LandmarkPhoto }>();
   const [saved, setSaved] = useState<SavedTrip[]>([]);
@@ -51,6 +52,20 @@ function Planner() {
   const [showEmail, setShowEmail] = useState(false);
   const [emailBusy, setEmailBusy] = useState(false);
   const [emailNotice, setEmailNotice] = useState("");
+
+  useEffect(() => {
+    const scenes = scenesRef.current;
+    if (!scenes) return;
+    const captions = scenes.querySelectorAll(".itinerary-scroll-caption span");
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        const index = Number(entry.target.id.slice(4)) - 1;
+        captions[index]?.classList.toggle("is-visible", entry.isIntersecting);
+      }
+    }, { rootMargin: "-44% 0px -55% 0px" });
+    scenes.querySelectorAll(".itinerary-day").forEach(day => observer.observe(day));
+    return () => observer.disconnect();
+  }, [plan, showSaved]);
 
   useEffect(() => {
     const frame = requestAnimationFrame(() => {
@@ -302,7 +317,7 @@ function Planner() {
               <nav className="day-links" aria-label="Itinerary days">
                 {plan.days.map((_, index) => <a key={index} href={"#day-" + (index + 1)}>Day {index + 1}</a>)}
               </nav>
-              <div className="day-scenes">
+              <div className="day-scenes" ref={scenesRef}>
                 <div className="itinerary-scroll-caption" aria-hidden="true">
                   {plan.days.map((_, index) => <span key={index}>Day {String(index + 1).padStart(2, "0")} <b> / </b> {plan.input.to}</span>)}
                 </div>

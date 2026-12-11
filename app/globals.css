@@ -130,7 +130,25 @@ dd { margin: 2px 0 0; }
 .depth-grass::after { background: linear-gradient(175deg,#56623b,#111b15 85%); transform: scaleX(-1); }
 .opening-copy { padding-bottom: clamp(150px,18vw,290px); }
 .opening h1 { font-size: clamp(3.55rem,8vw,7.5rem); }
-.scroll-motion .scene-reveal, .scroll-motion .day-mosaic { animation: none; }
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  @supports (animation-timeline: view()) {
+    [data-landing-reveal], .itinerary-day-copy {
+      animation: enter-copy linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
+    .trailer-scene { view-timeline-name: --trailer; }
+    .trailer-image {
+      animation: trailer-pan linear both;
+      animation-timeline: --trailer;
+    }
+  }
+}
+@keyframes trailer-pan {
+  from { transform: translateY(-7%); }
+  to { transform: translateY(7%); }
+}
 @media (max-width: 600px) {
   .depth-landscape { width: 107%; right: -29%; height: 92%; }
   .opening .opening-shade { background: linear-gradient(90deg,color-mix(in srgb, #0d1518 85.10%, transparent),color-mix(in srgb, #0d1518 21.96%, transparent)),linear-gradient(0deg,#0d1518,transparent 60%); }

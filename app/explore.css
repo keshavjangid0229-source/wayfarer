@@ -448,3 +448,17 @@
   .explore-form :is(input,select) { width: 100%; }
 }
 .scroll-word { display: inline-block; white-space: pre; }
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    #home-title {
+      animation: heading-exit linear forwards;
+      animation-timeline: view();
+      animation-range: exit 0% exit 100%;
+    }
+  }
+}
+@keyframes heading-exit {
+  from { opacity: 1; translate: 0 0; }
+  to { opacity: .35; translate: 0 -10px; }
+}

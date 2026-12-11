@@ -203,7 +203,7 @@
 
 .itinerary-scroll-caption { display: none; }
 @media (prefers-reduced-motion: no-preference) {
-  .scroll-motion .itinerary-scroll-caption {
+  .itinerary-scroll-caption {
     display: grid;
     position: sticky;
     top: 12px;
@@ -227,6 +227,8 @@
     backdrop-filter: blur(12px);
     font-size: .8rem;
   }
+  .itinerary-scroll-caption span { transition: opacity 160ms ease; }
+  .itinerary-scroll-caption .is-visible { opacity: 1; }
   .itinerary-scroll-caption b { margin-inline: .4em; color: var(--planner-accent); }
 }
 
@@ -247,4 +249,24 @@
   .itinerary-place, .itinerary-map-arrow { transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease; }
   .itinerary-place:hover { transform: translateY(-4px); }
   .itinerary-place:hover .itinerary-map-arrow { transform: translate(2px, -2px); }
+}
+
+@media (max-width: 700px) {
+  .planner-dashboard {
+    position: relative;
+    isolation: isolate;
+    background: #102b25;
+  }
+  .planner-dashboard::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(#061d19ad, #061d19e8), url("/musafiri/itinerary-lake-mobile.webp") center / cover;
+  }
+  .planner-dashboard :is(.card, .itinerary-day, .itinerary-state) {
+    background-color: #16382ff2;
+    backdrop-filter: none;
+  }
 }
