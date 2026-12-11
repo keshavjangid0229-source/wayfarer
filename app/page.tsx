@@ -21,7 +21,7 @@ export default function Home() {
           <a href="#explore">Explore</a>
           <Link href="#trip-planner">Plan Trip</Link>
           <a href="#destinations">Destinations</a>
-          <a href="#packages">Packages</a>
+          <Link href="/plan">Itinerary</Link>
           <Link href="/plan?saved=1">My Trips</Link>
         </nav>
         <div className="explore-header-actions">
