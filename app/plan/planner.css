@@ -298,3 +298,4 @@
 .itinerary-start .quiet { display: inline-flex; align-items: center; gap: 16px; }
 .planner-dashboard .itinerary-day h4 { text-transform: none; }
 .itinerary-day .itinerary-photo-note { font-variant-numeric: tabular-nums; }
+.planner-top .brand span { color: inherit; }
