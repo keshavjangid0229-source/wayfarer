@@ -480,7 +480,27 @@
 .explore-header nav { background: rgb(30 43 51 / .63); }
 .explore-background { background-size: cover; background-position: center 77%; }
 @media (prefers-reduced-motion: no-preference) {
-  .explore-hero { animation: welcome-in 420ms ease-out both; }
+  .explore-hero { animation: welcome-in 280ms ease-out both; }
+  @supports (animation-timeline: view()) {
+    [data-landing-reveal] {
+      animation: section-arrive linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 24%;
+    }
+    #home-title {
+      animation: heading-leave linear forwards;
+      animation-timeline: view();
+      animation-range: exit 0% exit 100%;
+    }
+  }
+}
+@keyframes section-arrive {
+  from { opacity: .72; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes heading-leave {
+  from { opacity: 1; transform: translateY(0); }
+  to { opacity: .55; transform: translateY(-8px); }
 }
 @keyframes welcome-in {
   from { opacity: .78; transform: translateY(6px); }

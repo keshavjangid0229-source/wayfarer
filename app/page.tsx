@@ -10,6 +10,7 @@ export default function Home() {
     <main className="explore-home" id="home">
       <div className="explore-background" aria-hidden="true">
         <picture>
+          <source type="image/avif" media="(max-width: 600px)" srcSet="/musafiri/valley-mobile.avif" />
           <source media="(max-width: 600px)" srcSet="/musafiri/valley-mobile.webp" />
           <Image src="/musafiri/valley-hero.webp" alt="" fill loading="eager" fetchPriority="high" sizes="100vw" />
         </picture>
