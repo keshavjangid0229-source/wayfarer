@@ -447,18 +447,45 @@
   .explore-form label, .explore-form input, .explore-form select { font-size: .74rem; min-width: 0; }
   .explore-form :is(input,select) { width: 100%; }
 }
-.scroll-word { display: inline-block; white-space: pre; }
 
+.explore-home { --explore-lime: #f3ddbc; }
+.explore-home .explore-hero h1 {
+  font: 400 clamp(3.2rem, 5.4vw, 6.2rem)/.98 var(--display-face);
+  letter-spacing: -.025em;
+  color: #fffaf1;
+  text-shadow: 0 2px 12px #17242d70;
+}
+.explore-hero h1 em { color: #f7e7cf; }
+.explore-brand { font-style: normal; }
+.explore-home :is(.explore-guide h2, .explore-section-head h2) {
+  font: 400 clamp(1.95rem, 3vw, 3rem)/1.05 var(--display-face);
+  letter-spacing: -.015em;
+}
+.explore-home :is(.explore-primary,.explore-secondary,.explore-favorite),
+.explore-filters button[aria-pressed="true"] span {
+  color: white;
+  background: var(--glass-fill);
+  border: 1px solid var(--glass-edge);
+  box-shadow: var(--glass-light);
+  backdrop-filter: blur(4px);
+}
+.explore-filters button[aria-pressed="true"] span { border-color: #fff2dd; }
+.explore-favorite[aria-pressed="true"] { color: #ffe0ad; }
+.explore-header nav a:hover { box-shadow: inset 0 0 0 1px #ffffff55; }
+.explore-filters button:hover span { background-color: #ffffff20; }
+.explore-form, .explore-header nav, .explore-how-layout, .explore-guide-card {
+  backdrop-filter: none;
+}
+.explore-form { background: rgb(40 47 47 / .83); }
+.explore-header nav { background: rgb(30 43 51 / .63); }
+.explore-background { background-size: cover; background-position: center 77%; }
 @media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    #home-title {
-      animation: heading-exit linear forwards;
-      animation-timeline: view();
-      animation-range: exit 0% exit 100%;
-    }
-  }
+  .explore-hero { animation: welcome-in 420ms ease-out both; }
 }
-@keyframes heading-exit {
-  from { opacity: 1; translate: 0 0; }
-  to { opacity: .35; translate: 0 -10px; }
+@keyframes welcome-in {
+  from { opacity: .78; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
 }
+
+/* Inline mountain preview paints while the full photograph downloads. */
+.explore-background { background-image: url("data:image/webp;base64,UklGRp4BAABXRUJQVlA4IJIBAABwCACdASowACAAPslUoUunpSMhsBqtUPAZCWoAnTK6r8zNPcCcadVD1VIGrIYYeh+ZDFH5NU+ONoUBiKB6cF9jOJcV7yoDZoOxWQRQAPy8q+nWbjsJ3TlOFt6AJLKqeQVKKmq6OMjWj44+5rYbq6bYOdzyl0x8/eeIwcHwNzMMQQ8q7/1sX+1cpcLFWfWXCWYBA+hmZ30ZVaER/y7cr0ua0n5YUL7S0r/hTbdNMSPMdMAD8h6fIerQTGmpvSNnFnFnzC65WkTFXBZzboGcbjSHTSRbyFpmV3GIaWuX2j+wWYoUaHZcbwakaZSBfi3JXJY1mPUAl1EBJwldQ8TNPccNv63L2K99HWNcNQMTWBQXRnocyUBwWIDhzvVPw5XDNBWg799QH3Eiysj6anH86EEaViITDz39SXKN3opgiD3Usgi0spYxs1pV//Kul4qEjcCrmBlprFKBZ4aqUF1pEId6QgDDL0qNUuas1bBv5tgnskrl5Pz+4j2AzfBTqc/UMb0/uIaZNI10wMFThXVo9cEAAAA="); }

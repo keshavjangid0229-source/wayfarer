@@ -270,3 +270,20 @@
     backdrop-filter: none;
   }
 }
+
+.planner-dashboard { --planner-accent: #f3ddbc; }
+.planner-dashboard :is(.primary,.quiet,.day-links a),
+.planner-dashboard .planner-result-head .primary,
+.planner-dashboard :is(.primary,.quiet,.day-links a):hover,
+.planner-dashboard .planner-result-head .primary:hover {
+  background: var(--glass-fill);
+  border: 1px solid var(--glass-edge);
+  box-shadow: var(--glass-light);
+  color: white;
+  backdrop-filter: blur(4px);
+}
+.planner-dashboard :is(.itinerary-cover h2,.itinerary-day h4,.planner-result-head h1) {
+  font-family: var(--display-face);
+  font-weight: 400;
+  letter-spacing: -.02em;
+}

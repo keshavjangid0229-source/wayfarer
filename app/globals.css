@@ -133,7 +133,7 @@ dd { margin: 2px 0 0; }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
   @supports (animation-timeline: view()) {
-    [data-landing-reveal], .itinerary-day-copy {
+    .itinerary-day-copy {
       animation: enter-copy linear backwards;
       animation-timeline: view();
       animation-range: entry 0% entry 35%;
@@ -217,4 +217,23 @@ dd { margin: 2px 0 0; }
     filter: brightness(1.08);
   }
   .explore-home .explore-hero .explore-primary:hover { translate: none; }
+}
+
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("/fonts/instrument-serif-0.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("/fonts/instrument-serif-1.woff2") format("woff2");
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  --display-face: "Instrument Serif", Georgia, serif;
+  --glass-fill: linear-gradient(155deg, rgb(255 255 255 / .22), transparent 45%), rgb(25 31 36 / .58);
+  --glass-edge: rgb(255 255 255 / .56);
+  --glass-light: inset 0 1px 1px rgb(255 255 255 / .45), inset 0 -1px 1px rgb(255 255 255 / .16), 0 3px 9px rgb(0 0 0 / .14);
 }
