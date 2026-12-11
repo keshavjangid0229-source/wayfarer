@@ -280,7 +280,8 @@
   border: 1px solid var(--glass-edge);
   box-shadow: var(--glass-light);
   color: white;
-  backdrop-filter: blur(4px);
+  backdrop-filter: none;
+  text-shadow: 0 1px 3px #142024;
 }
 .planner-dashboard :is(.itinerary-cover h2,.itinerary-day h4,.planner-result-head h1) {
   font-family: var(--display-face);

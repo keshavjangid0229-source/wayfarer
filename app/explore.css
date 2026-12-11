@@ -238,14 +238,14 @@
 }
 .explore-header nav a:focus-visible {
   color: var(--explore-lime);
-  background-color: #101c16b3;
+  background-color: transparent;
   outline-offset: -2px;
 }
 @media (hover: hover) {
   .explore-header nav a:hover {
     transform: translateY(-1px);
     color: var(--explore-lime);
-    background-color: #101c16b3;
+    background-color: transparent;
     box-shadow: inset 0 0 0 1px #98f36c55;
   }
 }
@@ -411,7 +411,7 @@
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .explore-hero .explore-primary:hover {
     transform: translateY(-3px);
-    box-shadow: 0 9px 24px #0a211d8c, 0 0 18px #98f36c55;
+    box-shadow: var(--glass-light);
   }
   .explore-hero .explore-primary:hover span:last-child { transform: translateX(4px); }
 }
@@ -467,7 +467,8 @@
   background: var(--glass-fill);
   border: 1px solid var(--glass-edge);
   box-shadow: var(--glass-light);
-  backdrop-filter: blur(4px);
+  backdrop-filter: none;
+  text-shadow: 0 1px 3px #142024;
 }
 .explore-filters button[aria-pressed="true"] span { border-color: #fff2dd; }
 .explore-favorite[aria-pressed="true"] { color: #ffe0ad; }
@@ -476,16 +477,16 @@
 .explore-form, .explore-header nav, .explore-how-layout, .explore-guide-card {
   backdrop-filter: none;
 }
-.explore-form { background: rgb(40 47 47 / .83); }
-.explore-header nav { background: rgb(30 43 51 / .63); }
+.explore-form { background: transparent; box-shadow: var(--glass-light); text-shadow: 0 1px 3px #142024; }
+.explore-header nav { background: transparent; text-shadow: 0 1px 3px #142024; }
 .explore-background { background-size: cover; background-position: center 77%; }
 @media (prefers-reduced-motion: no-preference) {
-  .explore-hero { animation: welcome-in 280ms ease-out both; }
+  .explore-hero { animation: welcome-in 680ms cubic-bezier(.22, 1, .36, 1) both; }
   @supports (animation-timeline: view()) {
     [data-landing-reveal] {
-      animation: section-arrive linear backwards;
+      animation: section-arrive ease-out backwards;
       animation-timeline: view();
-      animation-range: entry 0% entry 24%;
+      animation-range: entry 0% entry 65%;
     }
     #home-title {
       animation: heading-leave linear forwards;
@@ -495,7 +496,7 @@
   }
 }
 @keyframes section-arrive {
-  from { opacity: .72; transform: translateY(12px); }
+  from { opacity: .55; transform: translateY(20px); }
   to { opacity: 1; transform: translateY(0); }
 }
 @keyframes heading-leave {
