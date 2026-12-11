@@ -467,7 +467,8 @@
   background: var(--glass-fill);
   border: 1px solid var(--glass-edge);
   box-shadow: var(--glass-light);
-  backdrop-filter: none;
+  -webkit-backdrop-filter: var(--glass-filter);
+  backdrop-filter: var(--glass-filter);
   text-shadow: 0 1px 3px #142024;
 }
 .explore-filters button[aria-pressed="true"] span { border-color: #fff2dd; }

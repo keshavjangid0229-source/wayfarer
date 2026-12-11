@@ -280,7 +280,8 @@
   border: 1px solid var(--glass-edge);
   box-shadow: var(--glass-light);
   color: white;
-  backdrop-filter: none;
+  -webkit-backdrop-filter: var(--glass-filter);
+  backdrop-filter: var(--glass-filter);
   text-shadow: 0 1px 3px #142024;
 }
 .planner-dashboard :is(.itinerary-cover h2,.itinerary-day h4,.planner-result-head h1) {
@@ -288,3 +289,12 @@
   font-weight: 400;
   letter-spacing: -.02em;
 }
+
+.planner-top .brand { gap: 8px; color: #fffaf1; }
+.planner-top .brand b { color: var(--planner-accent); }
+.itinerary-start { padding-block: clamp(64px, 15vh, 160px); }
+.itinerary-start h1 { font: 400 clamp(3.25rem, 7vw, 6rem)/1.02 var(--display-face); letter-spacing: -.025em; }
+.itinerary-start p { max-width: 40ch; margin: 20px 0 24px; line-height: 1.55; color: var(--planner-muted); }
+.itinerary-start .quiet { display: inline-flex; align-items: center; gap: 16px; }
+.planner-dashboard .itinerary-day h4 { text-transform: none; }
+.itinerary-day .itinerary-photo-note { font-variant-numeric: tabular-nums; }

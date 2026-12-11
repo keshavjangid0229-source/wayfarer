@@ -40,15 +40,14 @@ export default function Home() {
       </header>
 
       <section className="explore-shell explore-hero" aria-labelledby="home-title">
-        <p className="explore-kicker">Plan · Explore · Travel</p>
         <h1 id="home-title" aria-label="Manzil Se Zyada, Safar Ka Maza">
           Manzil Se Zyada,<br />
           <em>Safar Ka Maza</em>
         </h1>
-        <p className="explore-description">Plan your perfect trip with Musafiri — discover hidden gems, build itineraries, and travel your way.</p>
+        <p className="explore-description">From the tea gardens of Munnar to the trails around Poon Hill, plan each day around your dates and budget.</p>
         <div className="explore-actions">
-          <Link className="explore-primary" href="#trip-planner"><span aria-hidden="true">✦</span> Plan a Trip <span aria-hidden="true">→</span></Link>
-          <a className="explore-secondary" href="#how-it-works"><span aria-hidden="true">▷</span> How It Works</a>
+          <Link className="explore-primary" href="#trip-planner">Plan a trip <span aria-hidden="true">→</span></Link>
+          <a className="explore-secondary" href="#how-it-works">How it works</a>
         </div>
       </section>
 
@@ -58,7 +57,7 @@ export default function Home() {
         <section className="explore-guide explore-packages" id="packages" data-landing-reveal aria-labelledby="packages-title">
           <Image className="explore-guide-photo" src="/musafiri/03-2200.webp" alt="" fill sizes="(max-width: 760px) 100vw, 88vw" />
           <h2 id="packages-title">Packages</h2>
-          <p>Pick a starting itinerary and make it your own.</p>
+          <p>Start with two days or five, then choose where to go.</p>
           <div className="explore-guide-grid">
             <Link className="explore-guide-card" href="/?days=2&style=Weekend#trip-planner">
               <Image className="explore-package-photo" src="/musafiri/02-720.webp" alt="" fill sizes="(max-width: 520px) 90vw, 42vw" />
@@ -77,7 +76,7 @@ export default function Home() {
         <section className="explore-guide explore-how" id="how-it-works" data-landing-reveal aria-labelledby="how-title">
           <Image className="explore-guide-photo" src="/musafiri/04-2200.webp" alt="" fill sizes="(max-width: 760px) 100vw, 88vw" />
           <div className="explore-how-layout">
-            <div className="explore-how-intro"><h2 id="how-title">How It Works</h2><Link className="explore-primary" href="#trip-planner">Plan a Trip <span aria-hidden="true">→</span></Link></div>
+            <div className="explore-how-intro"><h2 id="how-title">How it works</h2><Link className="explore-primary" href="#trip-planner">Plan a Trip <span aria-hidden="true">→</span></Link></div>
           <ol className="explore-guide-grid">
             <li className="explore-guide-card"><span className="explore-guide-accent">01</span><strong>Choose a destination</strong><span>Enter where you want to go.</span></li>
             <li className="explore-guide-card"><span className="explore-guide-accent">02</span><strong>Set your trip details</strong><span>Add dates, budget and travellers.</span></li>

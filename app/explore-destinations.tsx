@@ -65,17 +65,17 @@ export function ExploreDestinations() {
       </div>
       <section className="explore-destinations" id="destinations" data-landing-reveal aria-labelledby="destination-heading">
         <div className="explore-section-head">
-          <div><h2 id="destination-heading">Popular Destinations</h2><p>Handpicked places for your next adventure</p></div>
-          <button type="button" onClick={() => setFilter(null)}>Explore All <span aria-hidden="true">→</span></button>
+          <div><h2 id="destination-heading">Popular destinations</h2><p>Choose a place to start your itinerary.</p></div>
+          <button type="button" onClick={() => setFilter(null)}>Show all <span aria-hidden="true">→</span></button>
         </div>
         <div className="explore-cards" aria-describedby="photo-note">
           {shown.map(place => (
             <article className="explore-card" key={place.name}>
               <Link href={"/?to=" + encodeURIComponent(place.name + ", " + place.region) + "#trip-planner"}>
                 <Image src={"/musafiri/" + place.photo + "-720.webp"} alt="" fill sizes="(max-width: 640px) 68vw, (max-width: 950px) 32vw, 20vw" />
-                <span><strong>⌖ {place.name}</strong><small>{place.region}</small></span>
+                <span><strong>{place.name}</strong><small>{place.region}</small></span>
               </Link>
-              <button type="button" className="explore-favorite" aria-label={"Favorite " + place.name} aria-pressed={favorites.includes(place.name)} onClick={() => toggleFavorite(place.name)}>{favorites.includes(place.name) ? "♥" : "♡"}</button>
+              <button type="button" className="explore-favorite" aria-label={"Favorite " + place.name} aria-pressed={favorites.includes(place.name)} onClick={() => toggleFavorite(place.name)}><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill={favorites.includes(place.name) ? "currentColor" : "none"} stroke="currentColor" strokeWidth="1.6"><path d="M20.7 4.8a5.3 5.3 0 0 0-7.5 0L12 6l-1.2-1.2a5.3 5.3 0 0 0-7.5 7.5L12 21l8.7-8.7a5.3 5.3 0 0 0 0-7.5Z" /></svg></button>
             </article>
           ))}
         </div>

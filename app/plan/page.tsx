@@ -258,17 +258,21 @@ function Planner() {
       </header>
       <main>
         <div className="wrap itinerary-workspace">
-          <Link className="itinerary-back" href={editTrip}>← {destination ? "Edit trip details" : "Plan a trip"}</Link>
+          {(plan || busy || tripError || showSaved) && <Link className="itinerary-back" href={editTrip}>← {destination ? "Edit trip details" : "Plan a trip"}</Link>}
           {busy && <p className="itinerary-state" role="status">Building your day-by-day itinerary…</p>}
           {tripError && <div className="itinerary-state"><p role="alert">{tripError}</p><button className="primary" onClick={() => void generate()}>Try again</button></div>}
-          {!busy && !tripError && !plan && !showSaved && <p className="itinerary-state">Choose a destination on the landing page to start your itinerary.</p>}
+          {!busy && !tripError && !plan && !showSaved && <section className="itinerary-start">
+            <h1>Your travel itinerary</h1>
+            <p>Choose where to go and how long to stay. Your route, daily stops and estimated costs will appear here.</p>
+            <Link className="quiet" href={editTrip}>Choose a destination <span aria-hidden="true">→</span></Link>
+          </section>}
 
           {showSaved ? (
             <section className="card results">
               <div className="title"><h2>My trips</h2><button className="quiet" onClick={() => { setShowSaved(false); setNotice(""); }}>Close</button></div>
               {saved.length ? (
                 <ul>{saved.map(trip => <li key={trip.id}><button className="quiet" onClick={() => { setPlan(trip.itinerary); setShowSaved(false); setNotice(""); setShowEmail(false); setEmailNotice(""); }}>{trip.title} · {trip.itinerary.input.days} days</button></li>)}</ul>
-              ) : <p>No saved trips yet.</p>}
+              ) : <p>Your saved itineraries will appear here. Open an itinerary and choose “Save trip” to keep it.</p>}
             </section>
           ) : plan && (
             <section className="results" id="trip-result" tabIndex={-1} aria-label="Trip itinerary">
@@ -277,7 +281,7 @@ function Planner() {
                 <div className="itinerary-actions">
                   <button className="primary" onClick={savePdf} disabled={pdfBusy}>{pdfBusy ? "Preparing PDF…" : "↓ Download PDF"}</button>
                   <button className="quiet" onClick={saveTrip}>Save trip</button>
-                  <button className="quiet" onClick={() => { setShowEmail(!showEmail); setEmailNotice(""); setDraftEmail(""); }} aria-expanded={showEmail}>Send to Email</button>
+                  <button className="quiet" onClick={() => { setShowEmail(!showEmail); setEmailNotice(""); setDraftEmail(""); }} aria-expanded={showEmail}>Email itinerary</button>
                 </div>
               </div>
               {showEmail && (
